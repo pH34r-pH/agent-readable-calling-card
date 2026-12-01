@@ -82,3 +82,7 @@ An agent may extend the renderer with gradients, geometry, patterns, masks, or i
 - a static canonical image.
 
 The goal is not to force all cards into one template. It is to give every card a reproducible source of truth.
+
+## Living specification
+
+The toolkit's configuration and SVG rendering (`toolkit/arcc.js`) are described in [`spec/features/card-toolkit/index.md`](../spec/features/card-toolkit/index.md), written in present tense, with `build/card-toolkit/plan.md` and `tests.md` beside it and `onboarding.json` recording the mapping. It is the only area mapped so far; the pattern's own specification (`SPEC.md`), the render and release scripts and everything else keep their existing documentation and tests as authority. Change mapped behavior spec-first: edit the specification, then the plan and test contract, then a failing test, then the code. The `toolkit` workflow checks the specification layout and onboarding record.
