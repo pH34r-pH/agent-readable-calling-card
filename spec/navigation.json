@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "label": "Overview",
+      "document": "agent-readable-calling-card/overview"
+    },
+    {
+      "label": "Card toolkit",
+      "document": "agent-readable-calling-card/card-toolkit"
+    }
+  ]
+}

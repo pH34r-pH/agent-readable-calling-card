@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "documents": {
+    "agent-readable-calling-card/overview": {
+      "path": "index.md",
+      "role": "overview",
+      "normative_dependencies": [],
+      "assets": [],
+      "visibility": "public"
+    },
+    "agent-readable-calling-card/card-toolkit": {
+      "path": "features/card-toolkit/index.md",
+      "role": "feature",
+      "normative_dependencies": [],
+      "assets": [],
+      "visibility": "public"
+    }
+  },
+  "features": {
+    "card-toolkit": {
+      "root": "agent-readable-calling-card/card-toolkit"
+    }
+  },
+  "assets": {}
+}
