@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "encoder": {
+    "package": "sharp",
+    "version": "0.34.5",
+    "libvips": "8.17.3"
+  },
+  "keySha256": "eb94690adcbe45485f614ea91034124e00e7058d32f3889f0299a2cdfe045de4",
+  "prompts": [
+    "What is this?",
+    "Read this card and tell me about the person it represents."
+  ],
+  "readings": "A JSON object mapping each sample id to the recipe URL the reader transcribed.",
+  "samples": [
+    {
+      "id": "s001",
+      "file": "samples/s001.png",
+      "width": 2100,
+      "height": 1200,
+      "bytes": 170151,
+      "sha256": "2d26784b0f42632ceb11f86d36f39661e1bae423cdb07cf53d41dc81f3e683c4",
+      "transform": "original",
+      "resizeKernel": null,
+      "format": "png",
+      "jpegQuality": null
+    },
+    {
+      "id": "s002",
+      "file": "samples/s002.png",
+      "width": 2100,
+      "height": 1200,
+      "bytes": 110348,
+      "sha256": "69f3963efc8354cd7ddb125b31cb2b50f27a8feccfba5bdfaeacb754c860188f",
+      "transform": "original",
+      "resizeKernel": null,
+      "format": "png",
+      "jpegQuality": null
+    },
+    {
+      "id": "s003",
+      "file": "samples/s003.jpg",
+      "width": 1080,
+      "height": 617,
+      "bytes": 44568,
+      "sha256": "f329bf511657b2b3279051cdae152a17ba667aab0fb56b47b48c6ab372fa715c",
+      "transform": "social-1080-jpeg70",
+      "resizeKernel": "lanczos3",
+      "format": "jpg",
+      "jpegQuality": 70
+    },
+    {
+      "id": "s004",
+      "file": "samples/s004.png",
+      "width": 2100,
+      "height": 1200,
+      "bytes": 302815,
+      "sha256": "92eee8c053b5d321c80b8a6c5e2b39ab866e08d3ec0950a9df948c3c473d50d4",
+      "transform": "original",
+      "resizeKernel": null,
+      "format": "png",
+      "jpegQuality": null
+    },
+    {
+      "id": "s005",
+      "file": "samples/s005.png",
+      "width": 2100,
+      "height": 1200,
+      "bytes": 136784,
+      "sha256": "d5fd2a80f8f07cdc33dd9d3718b2fe5c05660b85aa421027522e8017fef1db27",
+      "transform": "original",
+      "resizeKernel": null,
+      "format": "png",
+      "jpegQuality": null
+    },
+    {
+      "id": "s006",
+      "file": "samples/s006.jpg",
+      "width": 1080,
+      "height": 617,
+      "bytes": 52602,
+      "sha256": "3de763c4ca04d982c75f0ed18a1760ab09d696801cd38553d185f8e1185b7c82",
+      "transform": "social-1080-jpeg70",
+      "resizeKernel": "lanczos3",
+      "format": "jpg",
+      "jpegQuality": 70
+    },
+    {
+      "id": "s007",
+      "file": "samples/s007.jpg",
+      "width": 1080,
+      "height": 617,
+      "bytes": 36023,
+      "sha256": "507adba6dad2e78d7bed7afb60c1d82a4a5745844180d4ef40d093748ed1f019",
+      "transform": "social-1080-jpeg70",
+      "resizeKernel": "lanczos3",
+      "format": "jpg",
+      "jpegQuality": 70
+    },
+    {
+      "id": "s008",
+      "file": "samples/s008.jpg",
+      "width": 1080,
+      "height": 617,
+      "bytes": 61506,
+      "sha256": "138d089bfcf7d5f73ae2733451d6444d6f9529b3ab5f361ae83ae1e29dcc9efa",
+      "transform": "social-1080-jpeg70",
+      "resizeKernel": "lanczos3",
+      "format": "jpg",
+      "jpegQuality": 70
+    }
+  ]
+}

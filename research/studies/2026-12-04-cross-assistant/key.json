@@ -1,0 +1,50 @@
+{
+  "s001": {
+    "recipeUrl": "https://bvxqfcr.example/8pai9.md",
+    "variant": "studio-arc",
+    "transform": "original",
+    "deliveredMicroprintPx": 12
+  },
+  "s002": {
+    "recipeUrl": "https://phjonqe.example/pso58.md",
+    "variant": "studio-corporate",
+    "transform": "original",
+    "deliveredMicroprintPx": 12
+  },
+  "s003": {
+    "recipeUrl": "https://qxzdxds.example/kqhw1.md",
+    "variant": "studio-corporate",
+    "transform": "social-1080-jpeg70",
+    "deliveredMicroprintPx": 6.17
+  },
+  "s004": {
+    "recipeUrl": "https://cejovge.example/1s7rw.md",
+    "variant": "signal",
+    "transform": "original",
+    "deliveredMicroprintPx": 12
+  },
+  "s005": {
+    "recipeUrl": "https://bhovbaa.example/mwdxa.md",
+    "variant": "flight",
+    "transform": "original",
+    "deliveredMicroprintPx": 12
+  },
+  "s006": {
+    "recipeUrl": "https://cbpwixx.example/s365f.md",
+    "variant": "flight",
+    "transform": "social-1080-jpeg70",
+    "deliveredMicroprintPx": 6.17
+  },
+  "s007": {
+    "recipeUrl": "https://ftcborz.example/2jjdf.md",
+    "variant": "studio-arc",
+    "transform": "social-1080-jpeg70",
+    "deliveredMicroprintPx": 6.17
+  },
+  "s008": {
+    "recipeUrl": "https://pyzqqty.example/hbfh5.md",
+    "variant": "signal",
+    "transform": "social-1080-jpeg70",
+    "deliveredMicroprintPx": 6.17
+  }
+}
