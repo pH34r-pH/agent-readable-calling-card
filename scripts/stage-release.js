@@ -6,6 +6,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { MAX_CONFIG_BYTES } = require("../toolkit/arcc.js");
 const { renderCard, sha256 } = require("./render-card.js");
+const { lintRecipe } = require("./lint-recipe.js");
 const {
   canonicalJSON, checkConfigLabel, checkDigest, checkFields, checkReleaseEvidence,
   parseCanonicalJSON, readBundleFile, readReviewedSnapshots, requireCondition, MANIFEST_LIMIT,
@@ -69,6 +70,8 @@ function stageRelease(inputs, planSha256, expectedRevision, destination, now = D
   }
   const rendered = renderCard(config, plan.configuration.file);
   requireCondition(rendered.recipeUrl === plan.recipe.url, "Card and release refer to different recipes");
+  const problems = lintRecipe(files.get("card.md").toString("utf8"), rendered);
+  requireCondition(!problems.length, "Reviewed recipe is not ready to publish: " + problems.join("; "));
   requireCondition(
     Buffer.byteLength(rendered.svg) <= TEXT_LIMIT && rendered.png.length <= PNG_LIMIT &&
       rendered.manifest.length <= MANIFEST_LIMIT,

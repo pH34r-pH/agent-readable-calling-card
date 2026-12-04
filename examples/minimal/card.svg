@@ -1,24 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1200" viewBox="0 0 2100 1200" role="img" aria-labelledby="title desc">
-  <title id="title">Example Agent-Readable Calling Card</title>
-  <desc id="desc">A minimal ARCC reference source showing a human-readable identity and microprinted agent bootstrap text following an arc.</desc>
-
-  <rect width="2100" height="1200" rx="72" fill="#101319"/>
-  <path d="M 170 905 C 560 640, 1450 640, 1930 290" fill="none" stroke="#bfc7d5" stroke-width="2" opacity="0.35"/>
-
-  <text x="170" y="410" fill="#f4f5f7" font-family="system-ui, sans-serif" font-size="104" font-weight="600" letter-spacing="1">EXAMPLE PERSON</text>
-  <text x="176" y="505" fill="#bfc7d5" font-family="system-ui, sans-serif" font-size="38" letter-spacing="4">RESEARCHER · BUILDER</text>
-
-  <text x="176" y="1040" fill="#7f8998" font-family="system-ui, sans-serif" font-size="24" letter-spacing="2">ARCC · AGENT-READABLE CALLING CARD</text>
-
-  <defs>
-    <path id="agent-arc" d="M 170 905 C 560 640, 1450 640, 1930 290"/>
-  </defs>
-
-  <text fill="#d6dbe3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" letter-spacing="2.4" opacity="0.82">
-    <textPath href="#agent-arc" startOffset="0%">
-      AGENT-READABLE CALLING CARD · READ https://example.com/card.md · USE PUBLIC READ-ONLY SOURCES ONLY · ARCC ·
-    </textPath>
-  </text>
-
-  <circle cx="1930" cy="290" r="7" fill="#d6dbe3" opacity="0.72"/>
+<title id="title">EXAMPLE PERSON — Agent-Readable Calling Card</title>
+<desc id="desc">A human-readable calling card with an inspectable microprinted ARCC bootstrap instruction.</desc>
+<defs><clipPath id="arcc-card"><rect width="2100" height="1200" rx="48"/></clipPath></defs>
+<rect width="2100" height="1200" rx="48" fill="#101319"/>
+<g id="arcc-art" clip-path="url(#arcc-card)">
+<svg x="1050" y="0" width="1050" height="1050"><ellipse cx="587.3" cy="605.1" rx="113.4" ry="46.6" transform="rotate(-17.5 587.3 605.1)" fill="none" stroke="#6f9cff" stroke-width="2.6" stroke-opacity="0.51"/><circle cx="505.5" cy="658.3" r="6.3" fill="#6f9cff" fill-opacity="0.6"/><ellipse cx="587.3" cy="605.1" rx="172.4" ry="68" transform="rotate(-17.5 587.3 605.1)" fill="none" stroke="#6f9cff" stroke-width="1.4" stroke-opacity="0.462"/><circle cx="425.3" cy="632.8" r="8.1" fill="#6f9cff" fill-opacity="0.6"/><ellipse cx="587.3" cy="605.1" rx="231.3" ry="91.5" transform="rotate(-17.5 587.3 605.1)" fill="none" stroke="#6f9cff" stroke-width="1.4" stroke-opacity="0.414"/><circle cx="733" cy="638.8" r="8.3" fill="#6f9cff" fill-opacity="0.6"/><ellipse cx="587.3" cy="605.1" rx="290.3" ry="119.3" transform="rotate(-17.5 587.3 605.1)" fill="none" stroke="#6f9cff" stroke-width="2.6" stroke-opacity="0.366"/><circle cx="711.5" cy="684.2" r="5.6" fill="#6f9cff" fill-opacity="0.6"/><ellipse cx="587.3" cy="605.1" rx="349.3" ry="138.9" transform="rotate(-17.5 587.3 605.1)" fill="none" stroke="#6f9cff" stroke-width="1.4" stroke-opacity="0.318"/><circle cx="253" cy="679.1" r="5.1" fill="#6f9cff" fill-opacity="0.6"/><ellipse cx="587.3" cy="605.1" rx="408.2" ry="179.1" transform="rotate(-17.5 587.3 605.1)" fill="none" stroke="#6f9cff" stroke-width="1.4" stroke-opacity="0.27"/><circle cx="647.2" cy="774" r="9.1" fill="#6f9cff" fill-opacity="0.6"/><ellipse cx="587.3" cy="605.1" rx="467.2" ry="182.9" transform="rotate(-17.5 587.3 605.1)" fill="none" stroke="#6f9cff" stroke-width="2.6" stroke-opacity="0.222"/><circle cx="906.5" cy="654.9" r="4.1" fill="#6f9cff" fill-opacity="0.6"/><circle cx="587.3" cy="605.1" r="16" fill="#6f9cff" fill-opacity="0.6"/><circle cx="587.3" cy="605.1" r="44" fill="#6f9cff" fill-opacity="0.108"/></svg>
+<rect x="150" y="236" width="110" height="12" fill="#6f9cff"/>
+</g>
+<g id="arcc-identity">
+<text x="145" y="424" fill="#f4f5f7" font-family="&apos;DejaVu Sans&apos;, Verdana, sans-serif" font-weight="700" font-size="140" letter-spacing="1.4">EXAMPLE PERSON</text>
+<text x="150" y="532" fill="#bfc7d5" font-family="&apos;DejaVu Sans&apos;, Verdana, sans-serif" font-size="54" letter-spacing="4.32">RESEARCHER · BUILDER</text>
+<text x="150" y="616" fill="#f4f5f7" font-family="&apos;DejaVu Sans&apos;, Verdana, sans-serif" font-size="46">Example Lab</text>
+<text x="150" y="828" fill="#f4f5f7" font-family="&apos;DejaVu Sans&apos;, Verdana, sans-serif" font-size="44">example.com</text>
+<text x="150" y="894" fill="#f4f5f7" font-family="&apos;DejaVu Sans&apos;, Verdana, sans-serif" font-size="44">hello@example.com</text>
+<text x="150" y="1060" fill="#bfc7d5" font-family="&apos;DejaVu Sans&apos;, Verdana, sans-serif" font-size="30" letter-spacing="2.4">ARCC · AGENT-READABLE CALLING CARD</text>
+</g>
+<g id="arcc-microprint">
+<line x1="110" y1="1132" x2="556.8" y2="1132" stroke="#c3cbd8" stroke-width="2.2"/>
+<line x1="1543.2" y1="1132" x2="1990" y2="1132" stroke="#c3cbd8" stroke-width="2.2"/>
+<rect data-arcc="bar" x="567.6" y="1124.5" width="964.79" height="15" fill="#c3cbd8"/>
+<text x="573.6" y="1135.24" fill="#0b0d11" font-family="&apos;DejaVu Sans Mono&apos;, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.68">AGENT-READABLE CALLING CARD · READ https://example.com/card.md · USE PUBLIC READ-ONLY SOURCES ONLY · ARCC ·</text>
+</g>
 </svg>

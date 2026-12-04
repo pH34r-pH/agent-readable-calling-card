@@ -21,6 +21,11 @@ const fontRepository = typeof fontPackage.repository === "string"
 const FONT_FILES = [
   { family: ARCC.FONT_FAMILIES.sans, style: "normal", weight: 400, file: "ttf/DejaVuSans.ttf" },
   { family: ARCC.FONT_FAMILIES.sans, style: "normal", weight: 700, file: "ttf/DejaVuSans-Bold.ttf" },
+  { family: ARCC.FONT_FAMILIES.sans, style: "normal", weight: 200, file: "ttf/DejaVuSans-ExtraLight.ttf" },
+  { family: ARCC.FONT_FAMILIES.sans, style: "normal", weight: 700, stretch: "condensed", file: "ttf/DejaVuSansCondensed-Bold.ttf" },
+  { family: ARCC.FONT_FAMILIES.serif, style: "normal", weight: 400, file: "ttf/DejaVuSerif.ttf" },
+  { family: ARCC.FONT_FAMILIES.serif, style: "normal", weight: 700, file: "ttf/DejaVuSerif-Bold.ttf" },
+  { family: ARCC.FONT_FAMILIES.serif, style: "italic", weight: 400, file: "ttf/DejaVuSerif-Italic.ttf" },
   { family: ARCC.FONT_FAMILIES.mono, style: "normal", weight: 400, file: "ttf/DejaVuSansMono.ttf" }
 ];
 
@@ -30,6 +35,18 @@ function sha256(value) {
 
 function posixPath(value) {
   return value.split(path.sep).join("/");
+}
+
+/* Rasterize with the pinned fonts only. */
+function rasterize(svg) {
+  return new Resvg(svg, {
+    fitTo: { mode: "original" },
+    font: {
+      loadSystemFonts: false,
+      defaultFontFamily: ARCC.FONT_FAMILIES.sans,
+      fontFiles: FONT_FILES.map(font => path.join(fontPackageRoot, font.file))
+    }
+  }).render();
 }
 
 function usage() {
@@ -58,15 +75,7 @@ function renderCard(raw, configLabel) {
     };
   });
 
-  const renderer = new Resvg(svg, {
-    fitTo: { mode: "original" },
-    font: {
-      loadSystemFonts: false,
-      defaultFontFamily: ARCC.FONT_FAMILIES.sans,
-      fontFiles: fontInputs.map(font => font.absolutePath)
-    }
-  });
-  const png = renderer.render().asPng();
+  const png = rasterize(svg).asPng();
   const fontLicense = "Bitstream Vera and Arev Fonts licenses; DejaVu modifications are public domain. See the package LICENSE.";
   const manifest = {
     schemaVersion: 1,
@@ -89,6 +98,7 @@ function renderCard(raw, configLabel) {
       family: font.family,
       style: font.style,
       weight: font.weight,
+      stretch: font.stretch || "normal",
       package: fontPackage.name,
       packageVersion: fontPackage.version,
       packageUrl: fontLock.resolved,
@@ -109,6 +119,7 @@ function renderCard(raw, configLabel) {
   };
   return {
     recipeUrl: validation.config.recipeUrl,
+    name: validation.config.identity.name,
     svg,
     png,
     manifest: Buffer.from(JSON.stringify(manifest, null, 2) + "\n", "utf8")
@@ -137,4 +148,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { renderCard, sha256 };
+module.exports = { renderCard, rasterize, sha256 };

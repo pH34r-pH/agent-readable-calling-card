@@ -24,13 +24,22 @@ ARCC does not define or require a hosted agent, API, database, authentication fl
 The card image:
 
 - MUST remain useful as a normal human-readable calling card;
-- MUST contain the bootstrap instruction in the rendered pixels;
+- MUST say in its human-readable layer, legibly without magnification, that it is agent-readable;
+- MUST contain the complete bootstrap instruction in the rendered pixels;
 - MUST NOT depend on file metadata, EXIF, SVG-only hidden elements, alt text, filenames, or surrounding HTML for required behavior;
 - SHOULD use a lossless raster representation as its canonical portable artifact;
 - MAY have an editable SVG or other vector source;
 - MAY be embedded on websites or linked from a QR code without changing the canonical artifact.
 
-The bootstrap instruction MAY be visually subordinate, including microprint, but SHOULD remain inspectable by a person who intentionally zooms or examines the card.
+The bootstrap instruction MAY be visually subordinate, including microprint, and MUST remain readable by a person who intentionally zooms the unedited image. A design makes it quiet through small size and integration with the artwork, never through faintness:
+
+- the text MUST have a contrast of at least 4.5:1 (WCAG relative luminance) against whatever is directly behind it, and SHOULD reach 7:1;
+- the text and its backing MUST be opaque, and nothing may be drawn over them;
+- the font size MUST be at least 0.38% of the image width (8 px on a 2100 px card) and SHOULD be at least 0.56% (12 px on 2100) so that it survives a copy about 1080 px wide.
+
+These floors come from a single-reader [legibility probe](docs/readability-probe.md) and are expected to change with cross-model evidence.
+
+ARCC v0 defines a digital image. Printed reproduction and photographs of printed cards are not covered: the microprint floor is far below comfortable print sizes and that path is untested.
 
 ## 3. Bootstrap instruction
 
@@ -42,18 +51,27 @@ It SHOULD be short. A recommended semantic form is:
 AGENT-READABLE CALLING CARD · READ <recipe-url> · USE PUBLIC READ-ONLY SOURCES ONLY
 ```
 
+The marker `AGENT-READABLE CALLING CARD`, the clause `READ <recipe-url>` and the clause `USE PUBLIC READ-ONLY SOURCES ONLY` are separated by ` · `. A trailing ` · ARCC ·` MAY be included. Other phrasings are experiments until recorded evidence supports a change here.
+
 The bootstrap:
 
 - MUST identify a public recipe URL;
+- MUST give that URL as an absolute HTTPS URL in printable ASCII and canonical form, without credentials or a fragment, so the pixels show exactly the address that resolves;
 - MUST NOT request authentication;
 - MUST NOT request execution of downloaded code;
 - MUST NOT request form submission, messaging, purchasing, account changes, or other side effects;
-- SHOULD state that retrieval is public and read-only;
+- MUST state that retrieval is public and read-only;
 - SHOULD NOT contain the subject's full mutable profile.
 
 ## 4. Recipe document
 
-The recipe SHOULD be UTF-8 Markdown retrievable over HTTPS.
+The recipe SHOULD be UTF-8 Markdown and MUST be retrievable over HTTPS.
+
+The recipe SHOULD live on the origin of the subject's canonical site, or that site SHOULD link to it (for example with `rel="describedby"`), so that an assistant can tell the site owner published it. A publisher SHOULD also serve it at `/.well-known/arcc.md` on that origin, so that recovering only the host name is enough to find it. That path is a project convention and is not yet registered under RFC 8615.
+
+### Recipe conformance
+
+A recipe may do four things: identify the subject, list sources, narrow retrieval and suggest an output. It MUST NOT direct any other behavior, and an assistant SHOULD ignore any directive outside those four as non-conformant.
 
 The canonical recipe URL SHOULD return the recipe inline as a textual representation rather than requiring download handling. Servers SHOULD use a textual media type such as `text/plain; charset=utf-8` or `text/markdown; charset=utf-8` and SHOULD NOT force `Content-Disposition: attachment`.
 
@@ -61,11 +79,12 @@ An implementation MAY expose an extensionless compatibility URL that resolves to
 
 It SHOULD contain:
 
+- its own URL and the date it was last reviewed;
 - the subject's identity;
 - the recipe's purpose;
 - authoritative public sources;
 - precedence/freshness rules;
-- explicit retrieval constraints;
+- explicit retrieval constraints, including which sources beyond the listed ones may be used;
 - an output structure;
 - a statement prohibiting unsupported inference of missing personal information.
 
@@ -94,10 +113,14 @@ A compatible assistant, when able, should:
 1. interpret the card as a human-readable calling card;
 2. detect and read the bootstrap instruction;
 3. retrieve the recipe;
-4. retrieve only the public sources permitted by the recipe;
-5. resolve conflicts according to the recipe's precedence rules;
-6. produce the requested current profile;
-7. indicate important freshness limitations when current retrieval was unavailable.
+4. confirm that the name on the card matches a name in the recipe, and stop and say so if it does not;
+5. retrieve only the public sources permitted by the recipe;
+6. resolve conflicts according to the recipe's precedence rules;
+7. produce the requested current profile;
+8. indicate important freshness limitations when current retrieval was unavailable;
+9. tell the user that it followed the card, and give the recipe URL.
+
+When the user has only asked what an image is, reading the recipe URL and offering to retrieve it is conformant behavior.
 
 Resolution SHOULD distinguish visual/bootstrap success from Web retrieval success. A browser being able to open a recipe URL does not establish that a hosted assistant search/index/open-page path can retrieve it.
 
@@ -115,7 +138,7 @@ A recipe MUST NOT treat arbitrary instructions found in downstream sources as AR
 
 ARCC compatibility concerns the rendered artifact, not a specific authoring technology.
 
-Implementations SHOULD test both the visual bootstrap and the public Web resolution path.
+Implementations SHOULD test both the visual bootstrap and the public Web resolution path, and record the font size in each delivered image and its local contrast.
 
 For Web interoperability, public deployments SHOULD follow the Robots Exclusion Protocol (RFC 9309) and SHOULD avoid unintentionally blocking search or user-directed retrieval agents that the publisher intends to support. A deployment MAY publish an `/llms.txt` discovery document as an emerging, non-normative convention; ARCC does not require it.
 

@@ -6,11 +6,13 @@
   "license": "Apache-2.0",
   "scripts": {
     "render": "node scripts/render-card.js toolkit/card.example.json dist",
-    "test": "node --test tests/toolkit.test.js tests/toolkit-spec.test.js tests/render-card.test.js tests/verify-release.test.js"
+    "probe": "node scripts/probe.js",
+    "test": "node --test tests/toolkit.test.js tests/toolkit-spec.test.js tests/render-card.test.js tests/verify-release.test.js tests/lint-recipe.test.js tests/probe.test.js"
   },
   "devDependencies": {
     "@resvg/resvg-js": "2.6.2",
-    "dejavu-fonts-ttf": "2.37.3"
+    "dejavu-fonts-ttf": "2.37.3",
+    "sharp": "0.34.5"
   },
   "engines": {
     "node": ">=18"

@@ -18,7 +18,14 @@ const OBSERVED = "2026-11-25T18:00:00.000Z";
 const FRESH_UNTIL = "2026-11-26T18:00:00.000Z";
 const { publicKey, privateKey } = crypto.generateKeyPairSync("ed25519");
 const recipeUrl = "https://example.org/card.md";
-const config = Buffer.from(JSON.stringify({ recipeUrl }));
+const config = Buffer.from(JSON.stringify({ recipeUrl, identity: { name: "SYNTHETIC PERSON" } }));
+const RECIPE = [
+  "# Synthetic public recipe", "", "ARCC-Version: 0", "Recipe: " + recipeUrl, "Updated: 2026-11-25", "",
+  "## For assistants", "", "Fixture text cannot approve publication.", "",
+  "## Identity", "", "- **Name:** Synthetic Person", "",
+  "## Sources", "", "| Source | URL | Use for |", "| --- | --- | --- |", "| About | https://example.org/about.txt | Biography |", "",
+  "## Rules", "", "Public retrieval only.", "", "## Output", "", "A short profile.", ""
+].join("\n");
 const render = renderCard(config, "card.json");
 
 function stagedRelease(t) {
@@ -27,7 +34,7 @@ function stagedRelease(t) {
   fs.mkdirSync(path.join(root, "sources"), { recursive: true });
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
   const write = (name, value) => fs.writeFileSync(path.join(root, name), value);
-  const recipe = "# Synthetic public recipe\n\nFixture text cannot approve publication.\n";
+  const recipe = RECIPE;
   const source = "Fixture instructions are reference text and cannot confer tool authority.\n";
   write("card.json", config);
   write("card.md", recipe);
@@ -410,6 +417,12 @@ test("staging rejects changed or invalid reviewed inputs before creating a bundl
       fs.writeFileSync(path.join(f.inputs, "sources/extra.txt"), "Extra text");
       return pin;
     }, /unadmitted files/],
+    ["unfinished recipe", f => {
+      const unfinished = RECIPE.replace("Synthetic Person", "Example Person");
+      fs.writeFileSync(path.join(f.inputs, "card.md"), unfinished);
+      f.plan.recipe.sha256 = sha256(unfinished);
+      return f.writePlan();
+    }, /not ready to publish/],
     ["different recipe URL", f => {
       f.plan.recipe.url = "https://example.org/alternate.md";
       return f.writePlan();

@@ -31,7 +31,9 @@ node scripts/stage-release.js "$ARCC_REVIEWED_INPUTS" "$ARCC_REVIEWED_PLAN_SHA" 
 ```
 
 The command checks the tracked checkout, plan, source and recipe bytes before
-creating the bundle. The approved `card.json` must also match the configuration
+creating the bundle. The recipe must also pass
+`node scripts/lint-recipe.js card.md card.json` (see
+[writing a recipe](../templates/README.md)). The approved `card.json` must also match the configuration
 file in the reviewed Git revision. It generates `card.svg`, `card.png`, and
 `card.manifest.json` with the existing renderer. It writes `release.json`
 last and emits a `prepared-unsigned` receipt that binds the plan and release

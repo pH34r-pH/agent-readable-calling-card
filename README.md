@@ -50,21 +50,15 @@ The canonical portable artifact SHOULD be a lossless raster image such as PNG. S
 
 ## Make a card
 
+![ARCC card templates](docs/assets/templates.png)
+
 ARCC includes a small **software-defined design toolkit** rather than requiring a particular design application.
 
 ### No-code / local-first
 
 Open [`toolkit/studio/index.html`](toolkit/studio/index.html) in a modern browser.
 
-The Studio requires no account, API key, build step, or hosted service. It provides a live card preview and lets you edit:
-
-- name and role;
-- public recipe URL;
-- palette;
-- microprint size and spacing;
-- arc treatment.
-
-It can export reusable JSON configuration, editable SVG, and a convenience PNG.
+The Studio requires no account, API key, build step, or hosted service. Pick one of nine templates, including two full-art designs,, a palette and a motif, enter your details, and watch the live readouts for microprint contrast, fit and survival. Export JSON configuration, SVG, or a convenience PNG.
 
 ### Reproducible canonical render
 
@@ -75,60 +69,32 @@ npm ci
 npm run render
 ```
 
-The reference renderer uses SVG as the source of truth and `resvg-js` for the canonical PNG path. It loads pinned DejaVu Sans and DejaVu Sans Mono TrueType files from `dejavu-fonts-ttf@2.37.3`, with system-font lookup disabled, and writes a manifest containing font/license provenance and SHA-256 hashes.
+The reference renderer uses SVG as the source of truth and `resvg-js` for the canonical PNG path. It loads pinned DejaVu TrueType files from `dejavu-fonts-ttf@2.37.3`, with system-font lookup disabled, and writes a manifest containing font/license provenance and SHA-256 hashes.
+
+### Write the recipe
+
+Start from [`templates/card.md`](templates/card.md), follow [`templates/README.md`](templates/README.md), and check it with `node scripts/lint-recipe.js card.md card.json`.
 
 ### Design with an AI agent
 
-The repo also ships [`skills/arcc-designer/SKILL.md`](skills/arcc-designer/SKILL.md), following the open Agent Skills format.
-
-Compatible coding agents are instructed to work as a designer-engineer:
-
-```text
-direction
-   ↓
-edit SVG/config
-   ↓
-render
-   ↓
-inspect actual output
-   ↓
-critique
-   ↓
-revise
-```
-
-The starter renderer is intentionally plain. It is **not** a mandatory ARCC visual template. Agents and designers may substantially change the visual construction as long as the ARCC protocol layer remains intact.
+The repo also ships [`skills/arcc-designer/SKILL.md`](skills/arcc-designer/SKILL.md), following the open Agent Skills format. It has a coding agent edit configuration or layout source, render, inspect the actual output and revise.
 
 The software-defined-art research and rationale are in [`research/software-defined-art.md`](research/software-defined-art.md).
 
 ## Repository layout
 
 ```text
-README.md
-SPEC.md
-docs/
-  design.md
-research/
-  software-defined-art.md
-templates/
-  card.md
-examples/
-  minimal/
-    card.svg
-    card.md
-toolkit/
-  arcc.js
-  card.example.json
-  studio/
-    index.html
-skills/
-  arcc-designer/
-    SKILL.md
-scripts/
-  render-card.js
-tests/
-  interoperability.md
-  toolkit.test.js
+README.md  SPEC.md  CONTRIBUTING.md
+docs/        design, standards, web deployment, release verification, probe results
+templates/   recipe template and authoring guide
+examples/    minimal card and recipe
+toolkit/     arcc.js, templates.js, art.js, metrics.js, card.example.json, studio/
+scripts/     render, recipe lint, interoperability probe, release staging and verification
+tests/       unit tests and the interoperability plan
+spec/ build/ living specification of the card toolkit
+skills/      arcc-designer
+research/    software-defined art, cross-assistant study
+governance/  repository profile
 ```
 
 ## Minimal bootstrap
@@ -141,7 +107,7 @@ A minimal bootstrap can be as small as:
 AGENT-READABLE CALLING CARD · READ https://example.com/card.md · USE PUBLIC READ-ONLY SOURCES ONLY
 ```
 
-The bootstrap is **not** a hidden prompt. ARCC favors subtle-but-inspectable typography over steganography, metadata, transparent text, or adversarial prompt-injection techniques.
+The bootstrap is **not** a hidden prompt. ARCC makes it quiet with small, high-contrast type set into a rule of the design, never with faint or transparent text, steganography, metadata or adversarial prompt-injection techniques. See the [legibility probe](docs/readability-probe.md).
 
 ## The recipe
 

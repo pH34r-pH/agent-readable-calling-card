@@ -3,3 +3,5 @@
 /build/card-toolkit/** text eol=lf
 /onboarding.json text eol=lf
 /evidence.json text eol=lf
+# Study evidence is hashed; keep its bytes stable across checkouts.
+/research/studies/** text eol=lf

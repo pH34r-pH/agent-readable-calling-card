@@ -1,13 +1,22 @@
 {
-  "version": 0,
+  "version": 1,
+  "template": "slate",
   "canvas": {
     "width": 2100,
     "height": 1200,
-    "cornerRadius": 72
+    "cornerRadius": 48
   },
   "identity": {
     "name": "EXAMPLE PERSON",
     "role": "RESEARCHER · BUILDER",
+    "organization": "Example Lab",
+    "tagline": "",
+    "details": [
+      "example.com",
+      "hello@example.com"
+    ],
+    "monogram": "",
+    "emblem": "monogram",
     "label": "ARCC · AGENT-READABLE CALLING CARD"
   },
   "recipeUrl": "https://example.com/card.md",
@@ -15,19 +24,38 @@
     "background": "#101319",
     "foreground": "#f4f5f7",
     "muted": "#bfc7d5",
-    "microprint": "#d6dbe3",
-    "fontFamily": "DejaVu Sans",
-    "monoFamily": "DejaVu Sans Mono"
+    "accent": "#6f9cff",
+    "display": "sans",
+    "text": "sans"
+  },
+  "microprint": {
+    "size": 12,
+    "tracking": 0.14,
+    "ink": "#0b0d11",
+    "bar": "#c3cbd8",
+    "copies": 1
   },
   "arc": {
-    "start": [170, 905],
-    "c1": [560, 640],
-    "c2": [1450, 640],
-    "end": [1930, 290],
-    "strokeWidth": 2,
-    "microprintSize": 17,
-    "letterSpacing": 2.4,
-    "lineOpacity": 0.35,
-    "microprintOpacity": 0.82
+    "start": [
+      170,
+      905
+    ],
+    "c1": [
+      560,
+      640
+    ],
+    "c2": [
+      1450,
+      640
+    ],
+    "end": [
+      1930,
+      290
+    ]
+  },
+  "art": {
+    "motif": "orbit",
+    "seed": 7,
+    "intensity": 0.6
   }
 }
