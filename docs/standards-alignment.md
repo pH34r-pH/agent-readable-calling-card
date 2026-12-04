@@ -46,7 +46,7 @@ The edits in this change apply the following recommendations:
 - In `SPEC.md`, map `Name`, `Display name`, `Primary role`, and `Canonical site` to the existing field meanings above; clarify that the card's recipe URL and the person's canonical site are distinct.
 - Keep the source table and precedence rules as the recipe's authority. Mention registered relations only as optional Web serialization and state that they do not establish trust.
 - Keep JSON-LD optional and supplementary, and keep `llms.txt` explicitly non-normative.
-- In `templates/card.md`, retain its plain labels and add short guidance for the role/title distinction and the evidentiary scope of each source.
+- Keep the plain labels in `templates/card.md`, with guidance for the role/title distinction and the evidentiary scope of each source in `templates/README.md`.
 
 ## References
 

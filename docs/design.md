@@ -10,32 +10,26 @@ The visual system has three jobs, in this order:
 
 ## The machine layer should be quiet, not hidden
 
-The working reference treatment is **microprint as structure**.
+The working treatment is **microprint set into a rule**. A line of the design (a bottom-edge rule, a frame edge, an arc) stops, continues as a solid bar carrying the text, and resumes. At viewing size it reads as part of the line; when zoomed it is plainly readable.
 
-A border, arc, rule, orbit, contour, or other line-like element can be composed from small text. At ordinary viewing size it behaves as graphic texture; when zoomed it becomes readable.
+Make it quiet with size, not with faintness. In the [legibility probe](readability-probe.md) small text at high contrast survived recompression, and near-isoluminant text did not. The toolkit therefore requires opaque ink and bar at 4.5:1 or better and offers no opacity setting.
 
 This is preferable to:
 
 - metadata, which may be stripped;
-- transparent text, which may disappear or appear deceptive;
+- transparent or near-invisible text, which is lost in transfer and looks deceptive;
 - steganographic perturbations;
-- one-pixel text that depends on exact raster preservation;
 - QR codes as the primary agent channel.
 
-The machine instruction should be intentionally discoverable.
+The machine instruction should be intentionally discoverable, and the card says in ordinary type that it is agent-readable.
 
 ## The arc
 
-ARCC is pronounced **"arc."** The name supports a visual metaphor: a static card can resolve a profile that follows the arc of a career.
+ARCC is pronounced **"arc."** The name supports a visual metaphor: a static card can resolve a profile that follows the arc of a career. The `arc` template carries the bootstrap on a curve that serves as motif, composition device and microprint channel. The metaphor is optional; ARCC is a compatibility pattern, not a mandatory visual brand.
 
-The reference design should explore an arc as the functional carrier of the bootstrap text. The same element can therefore serve as:
+## Templates and art
 
-- brand motif;
-- composition device;
-- microprint channel;
-- animation path in web contexts.
-
-The metaphor should remain optional for third-party cards. ARCC is a compatibility pattern, not a mandatory visual brand.
+The toolkit ships nine layouts (`slate`, `arc`, `classic`, `corpo`, `neon`, `cascadia`, `plate`, and the full-art `flight` and `signal`), each with palettes, and seeded decorative motifs that can be combined with any of them. Layouts that show a monogram can show a swallow mark instead. Full-art layouts keep every identity text on an opaque panel and use the bootstrap as part of the picture: a flight trail or a driven route. Art is always drawn before identity text and microprint, so no motif can cover the bootstrap. Keep art clear of the identity text; contrast is checked against the flat background, not against whatever a motif places behind a word.
 
 ## Source and portable artifact
 
@@ -70,35 +64,13 @@ Copying or saving the card should yield a stable static canonical frame.
 
 ## Human information density
 
-The card should avoid exposing URLs, QR codes, or machine affordances as dominant human-facing elements.
-
-Human-visible content should normally be limited to identifying information such as:
-
-- name;
-- role or discipline;
-- organization when appropriate;
-- a small number of durable identity descriptors.
-
-The richer profile belongs in the resolved recipe.
+The card should read as a business card: name first, then role, organization and at most three short details such as a domain, an email address or a place. Showing the domain in ordinary type also gives a reader a way to check a misread microprint URL. Avoid long URLs and QR codes as dominant elements. The richer profile belongs in the resolved recipe.
 
 ## Resolution and typography
 
-The reference implementation should test several effective microprint sizes instead of choosing one by intuition.
+The canonical renderer uses pinned DejaVu Sans, Serif and Mono TrueType files from `dejavu-fonts-ttf@2.37.3`, loads only those files and disables system-font lookup; the generated manifest records their package, license and file hashes. The browser Studio resolves the family names locally, with close fallbacks.
 
-The canonical renderer uses the pinned DejaVu Sans and DejaVu Sans Mono TrueType files from `dejavu-fonts-ttf@2.37.3`. It loads only those font files and disables system-font lookup; the generated manifest records their package, license, and file hashes. The browser Studio remains a convenience preview and resolves these family names through the browser's local font environment.
-
-Variables to measure include:
-
-- raster dimensions;
-- typeface and x-height;
-- contrast;
-- character spacing;
-- text path curvature;
-- bootstrap repetition;
-- image compression;
-- downscaling.
-
-The design target is not the smallest possible text. It is the smallest treatment that is visually unobtrusive **and** robust across ordinary transformations.
+The probe's working numbers: 12 px microprint on a 2100 px card, ink and bar at 4.5:1 or better, a short URL. Prefer paths without look-alike characters (l, 1, I; O, 0; rn, m). Variables still to measure across assistants include tracking, curvature, repetition and phrasing.
 
 ## Accessibility
 

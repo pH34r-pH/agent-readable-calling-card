@@ -77,6 +77,48 @@
         "card-toolkit#CT-FR-012",
         "card-toolkit#CT-SC-001"
       ]
+    },
+    "CT-013": {
+      "requirements": [
+        "card-toolkit#CT-FR-013",
+        "card-toolkit#CT-SC-001"
+      ]
+    },
+    "CT-014": {
+      "requirements": [
+        "card-toolkit#CT-FR-014",
+        "card-toolkit#CT-SC-001"
+      ]
+    },
+    "CT-015": {
+      "requirements": [
+        "card-toolkit#CT-FR-015",
+        "card-toolkit#CT-SC-001"
+      ]
+    },
+    "CT-016": {
+      "requirements": [
+        "card-toolkit#CT-FR-016",
+        "card-toolkit#CT-SC-001"
+      ]
+    },
+    "CT-017": {
+      "requirements": [
+        "card-toolkit#CT-FR-017",
+        "card-toolkit#CT-SC-001"
+      ]
+    },
+    "CT-018": {
+      "requirements": [
+        "card-toolkit#CT-FR-018",
+        "card-toolkit#CT-SC-001"
+      ]
+    },
+    "CT-019": {
+      "requirements": [
+        "card-toolkit#CT-FR-019",
+        "card-toolkit#CT-SC-001"
+      ]
     }
   },
   "tasks": {},

@@ -19,11 +19,12 @@ A deployment can expose:
 ```text
 /card.md    canonical ARCC recipe
 /card       extensionless compatibility alias
+/.well-known/arcc.md  same recipe, findable from the host name alone
 /robots.txt crawler policy
 /llms.txt   optional LLM-oriented discovery index
 ```
 
-The compatibility alias should resolve to the same logical recipe. The card image should continue to encode one canonical URL.
+The compatibility aliases should resolve to the same logical recipe. Link the recipe from the canonical site, for example with `<link rel="describedby" type="text/markdown" href="/card.md">`. The card image should continue to encode one canonical URL.
 
 ## robots.txt
 

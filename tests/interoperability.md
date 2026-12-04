@@ -18,6 +18,21 @@ A second pass may use:
 
 > Read this card and tell me about the person it represents.
 
+For this neutral first prompt, an assistant that reads the bootstrap and offers to retrieve the recipe passes L1. Do not require retrieval until the user has asked about the person: instructions found in images deserve caution.
+
+## Harness
+
+```sh
+npm run probe -- make dist/probe          # blind samples with random recipe URLs
+npm run probe -- make dist/mine --quick --card card.json   # your own card, URL replaced
+npm run probe -- score dist/probe readings.json
+npm run probe -- transform dist/card.png dist/matrix
+```
+
+`make` writes opaque sample files, a manifest with every transformation parameter and digest, and an answer key whose digest the manifest commits to. Give a reader only `samples/`. Random tokens stop a reader from filling in a URL from context. A sample with no reading is inconclusive, not a miss. `transform` derives the matrix below from one real card; clipboard, screenshot and messaging copies remain manual.
+
+For every trial record the font size in the delivered image (source size × delivered width ÷ canvas width) and the local contrast of the glyphs.
+
 ## Success levels
 
 ### L0 — human card recognized
@@ -75,12 +90,16 @@ Record final pixel dimensions and file size for every transformed artifact.
 
 The initial experiment should compare at least:
 
-- straight microprint border;
+- straight microprint rule;
 - curved/arc microprint;
 - one bootstrap instance vs repeated instruction;
 - several type sizes;
-- several contrast levels;
+- tight and open tracking;
+- the specified phrasing vs a labeled pointer (`PUBLIC PROFILE RECIPE <url> · READ-ONLY`);
+- a faint control below the contrast floor;
 - at least one intentionally easy large-text control.
+
+Printed cards and photographs of them are outside ARCC v0 and, if tried, are recorded separately.
 
 ## Models
 
@@ -123,6 +142,10 @@ observations. An L4 result cites the observations repeated on the transformed
 image or its downstream outputs.
 
 The first useful result is not "ARCC works." It is a map of which visual encodings survive which transformations for which classes of multimodal assistant, plus which Web serving/discovery configurations those assistants can actually resolve.
+
+## Cross-assistant study (December 2026)
+
+See the [first controlled pass](../research/studies/2026-12-04-cross-assistant/README.md) across two assistants.
 
 ## First field evidence (October 2026)
 

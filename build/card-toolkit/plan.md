@@ -1,6 +1,6 @@
 ---
 artifact: implementation-plan
-revision: 1
+revision: 3
 acceptance: candidate-review
 ---
 
@@ -10,38 +10,41 @@ This plan owns the technical choices for the card toolkit. Behavior and acceptan
 
 ## Implementation targets and direct path
 
-**Component and consumers.** `toolkit/arcc.js` implements CT-FR-001 through CT-FR-012 as one dependency-free JavaScript module in a universal wrapper: it is a CommonJS module under Node and the global `ARCC` in a browser. Its consumers are `scripts/render-card.js`, which validates a configuration file and rasterizes the SVG with pinned fonts, the studio page `toolkit/studio/index.html`, which edits a configuration in the browser, and the toolkit and render tests.
+**Component and consumers.** Four dependency-free universal modules: `toolkit/arcc.js` (configuration, validation, contrast, fit, microprint carrier and SVG assembly), `toolkit/templates.js` (layouts and palettes), `toolkit/art.js` (seeded motifs) and `toolkit/metrics.js` (advance widths). Each is a CommonJS module under Node and a global (`ARCCMetrics`, `ARCCArt`, `ARCCTemplates`, `ARCC`) in a browser. Consumers are `scripts/render-card.js`, the release scripts, `scripts/probe.js`, the studio page and the tests.
 
-**Current and target implementation.** The implementation is plain JavaScript (ECMAScript 2022: `Object.hasOwn` and optional catch binding) with `URL` and `JSON`; the package requires Node 18 or newer. This is the accepted implementation decision; no port is planned.
+**Current and target implementation.** Plain JavaScript (ECMAScript 2022) with `URL` and `JSON`; Node 18 or newer. This is the accepted implementation decision.
 
-**Reuse.** The platform `URL` parser decides what a host is, and `JSON` is used only to copy plain data. The renderer and the pinned fonts are outside the module.
+**Direct path and state.** `validateConfig` picks the template's preset as the base, merges the input into it, checks each section in a fixed order and then the cross-field contrast and fit rules. `renderSvg` validates, asks the template for its background, art, text and carrier geometry, and assembles the document with the microprint last, so no layout can draw over it. Layouts never emit the microprint themselves; they only describe where its carrier goes (a horizontal rule or a cubic curve). Motifs draw from a seeded generator and round every coordinate. Nothing is read, written or cached.
 
-**Direct path and state.** `validateConfig` merges the input into the defaults, collecting structural errors, then checks each section in a fixed order and returns the merged configuration with the errors. `renderSvg` calls it, throws on any error and otherwise builds the document from a fixed list of lines. Nothing is read, written or cached, and the exported default record is frozen.
+**Carrier geometry.** The bar of a curved carrier is the exact sub-curve found by splitting the cubic at the arc lengths of its ends. The text follows the same curve moved down by 0.27 of the size, which centers the glyphs on the bar.
 
 **Layer dispositions.**
 
 | Layer | Disposition | Duty |
 | --- | --- | --- |
-| Defaults and merge | Retain | CT-FR-001 to CT-FR-003. |
-| Section validation | Retain | CT-FR-004 to CT-FR-009. |
+| Presets and merge | Replace | CT-FR-001 to CT-FR-003. |
+| Section validation | Extend | CT-FR-004 to CT-FR-009, CT-FR-014. |
+| Contrast and fit | Create | CT-FR-013, CT-FR-015. |
 | Bootstrap text | Retain | CT-FR-010. |
-| SVG rendering | Retain | CT-FR-011, CT-FR-012. |
-| Rasterization, release, verification and the studio page | Preserve as an external boundary | Owned by `scripts/` and `toolkit/studio/`. |
+| SVG assembly and carrier | Replace | CT-FR-011, CT-FR-012, CT-FR-016. |
+| Templates, motifs and metrics | Create | CT-FR-017, CT-FR-018. |
+| Emblem and full-art panels | Create | CT-FR-004, CT-FR-019. The swallow mark is original path data in `toolkit/art.js`. |
+| Rasterization, release, lint, probe and the studio page | External boundary | Owned by `scripts/` and `toolkit/studio/`. |
 
-**Objective and preserved acceptance.** Preserve every requirement. A configuration that could embed script, escape the canvas, name another font or point at a non-HTTPS address must never render, and the same configuration must always give the same bytes; any doubt fails closed.
+**Objective and preserved acceptance.** A configuration that could embed script, truncate or fade the instruction, show another address than the one configured, or point at a non-HTTPS address must never render, and the same configuration must always give the same bytes; any doubt fails closed.
 
-**Unresolved decisions and local discretion.** Local discretion covers helper names and the order of independent checks inside one section, which only changes the order of the reported messages. Four observations are left to the owner and are recorded rather than changed. First, `MAX_CONFIG_BYTES` is exported for callers but the module never applies it, so the size limit is enforced only where a caller reads the file. Second, the regular expression and the `URL` parser both require HTTPS, so each of the two checks is redundant with the other for the scheme and the host. Third, the merge recurses by path, but the defaults have only one level of nested sections, so the dotted path of a deeper section cannot occur. Fourth, an identity name or label may contain any non-control character, including bidirectional controls and characters that look alike, because only control characters are refused.
+**Compatibility.** Version 1 replaces the version 0 configuration, which allowed faint, truncated and unlabeled cards. No signed release used version 0. Version 0 files are refused with `version must be 1`.
+
+**Unresolved decisions and local discretion.** Layout coordinates, motif drawing and palette values are local discretion within the requirements. The 8 px per 2100 px size floor and the 4.5:1 contrast floor come from a single-reader probe and are expected to be revised by the cross-model study. `MAX_CONFIG_BYTES` is exported for callers and applied where a caller reads the file.
 
 ## Public interface
 
-Other code relies on these names and formats.
-
-- **Exports.** `DEFAULT_CONFIG`, `FONT_FAMILIES`, `MAX_CONFIG_BYTES`, `clone`, `mergeDeep`, `isHttpsUrl`, `validateConfig`, `bootstrapText` and `renderSvg`, as listed in CT-FR-001.
-- **Configuration format.** The version 0 JSON object of CT-FR-001 to CT-FR-008, as in `toolkit/card.example.json`.
-- **Output.** The SVG text of CT-FR-011, the input of the canonical rasterization.
-- **Error text.** The messages quoted in the feature specification, which the render script, the studio page and tests match by substring.
-- **Change gate.** The `toolkit` workflow runs `npm test`, which includes the specification cases, and a step in the same job checks the specification layout and onboarding record.
+- **Exports of `arcc.js`.** `DEFAULT_CONFIG`, `FONT_FAMILIES`, `MAX_CONFIG_BYTES`, `MOTIFS`, `TEMPLATES`, `bootstrapText`, `clone`, `contrastRatio`, `deliveredSize`, `isHttpsUrl`, `mergeDeep`, `microprintFit`, `preset`, `renderSvg`, `validateConfig`.
+- **Configuration format.** The version 1 JSON object, as in `toolkit/card.example.json`.
+- **Output.** The SVG text, the input of the canonical rasterization.
+- **Error text.** The messages quoted in the feature specification.
+- **Change gate.** The `toolkit` workflow runs `npm test` and checks the specification layout and onboarding record.
 
 ## Prior-art decisions
 
-Validating a bounded configuration before drawing and keeping the renderer a pure function of it is the usual way to make a generated artifact reproducible, and escaping every interpolated value is the standard defense for generated markup. No code is copied. The microprint arc and the bootstrap sentence are this pattern's own.
+Validating a bounded configuration before drawing, keeping the renderer a pure function of it, escaping every interpolated value and using WCAG contrast arithmetic are standard practice. The seeded generator is the public-domain mulberry32 construction. No other code is copied.

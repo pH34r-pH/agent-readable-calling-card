@@ -11,26 +11,31 @@ Both work on the same underlying representation: structured configuration plus o
 
 ## Open the studio
 
-Open `toolkit/studio/index.html` in a modern browser.
-
-No install, account, API key, or local server is required.
+Open `toolkit/studio/index.html` in a modern browser. No install, account, API key or local server is required.
 
 The studio lets you:
 
-- edit name, role, and recipe URL;
-- choose colors;
-- tune the microprint size and spacing;
-- tune the arc geometry;
-- import/export reusable JSON configuration;
-- download the editable SVG;
-- download a convenience PNG render.
+- pick a template from a live gallery, then a palette and a decorative motif;
+- shuffle the motif seed and set its strength;
+- edit name, role, organization, tagline, contact lines, monogram or swallow mark, and disclosure;
+- choose the display and text typefaces and every color;
+- set microprint size, tracking, colors and a second copy, with live contrast, fit and survival readouts and a magnified view;
+- import and export JSON configuration, and download SVG or PNG.
 
-The browser preview resolves the named families through the browser and any fonts installed on that machine, so its appearance can differ slightly. The browser PNG is for convenience. For reproducible canonical output, use the CLI renderer; it uses the pinned package fonts and does not inspect local system fonts.
+Downloads are disabled while the configuration breaks a rule, and the studio says which. The browser preview uses installed DejaVu fonts or close fallbacks, so it can differ slightly; the CLI render is canonical.
 
-The starter layout uses fixed artwork coordinates. The configuration accepts
-canvases from 2100 × 1200 up to 4096 × 4096 pixels and requires arc control points
-inside the canvas. JSON imports are capped at 32 KiB and colors use hexadecimal
-notation. The recipe URL must use HTTPS with no credentials or fragment.
+## Rules every card keeps
+
+- The whole bootstrap fits its rule or curve; a longer URL or larger size is refused.
+- Microprint ink and bar are opaque with a contrast of at least 4.5:1. Name and secondary colors meet the same ratio against the background.
+- Microprint is at least 8 px on a 2100 px canvas (12 px by default).
+- The recipe URL is printable ASCII in canonical HTTPS form.
+- The card says it is agent-readable.
+- Art never covers the microprint.
+
+Configurations are version 1. Version 0 files are refused: start from a template and copy your identity and recipe URL across.
+
+The configuration accepts canvases from 2100 × 1200 up to 4096 × 4096 pixels. JSON imports are capped at 32 KiB and colors are opaque hexadecimal.
 
 ## Canonical rendering
 
@@ -42,7 +47,7 @@ npm test
 npm run render
 ```
 
-This renders `toolkit/card.example.json` into `dist/card.svg`, `dist/card.png`, and `dist/card.manifest.json`. The canonical PNG uses the pinned DejaVu Sans and DejaVu Sans Mono TrueType files from `dejavu-fonts-ttf@2.37.3`. The renderer passes only those files to `resvg-js` and disables system-font loading. The manifest records the renderer version, font package and license provenance, per-file font hashes, configuration hash, and output hashes.
+This renders `toolkit/card.example.json` into `dist/card.svg`, `dist/card.png`, and `dist/card.manifest.json`. The canonical PNG uses the pinned DejaVu Sans, Serif and Mono TrueType files from `dejavu-fonts-ttf@2.37.3`. The renderer passes only those files to `resvg-js` and disables system-font loading. The manifest records the renderer version, font package and license provenance, per-file font hashes, configuration hash, and output hashes.
 
 For publication, collect those files with the reviewed recipe and use
 [signed release verification](../docs/release-verification.md).
@@ -72,17 +77,8 @@ The skill treats the ARCC bootstrap as a protocol layer that must survive artist
 
 ## Why configuration *and* SVG?
 
-Configuration gives nontechnical users a stable surface for common changes. SVG remains available as the escape hatch for art direction.
-
-An agent may extend the renderer with gradients, geometry, patterns, masks, or illustration while retaining:
-
-- the human-readable identity hierarchy;
-- the inspectable machine bootstrap;
-- a stable recipe URL;
-- a static canonical image.
-
-The goal is not to force all cards into one template. It is to give every card a reproducible source of truth.
+Configuration gives nontechnical users a stable surface for common changes. New layouts go in `toolkit/templates.js` and new motifs in `toolkit/art.js`. A layout describes decoration, identity text and where the microprint rule goes; `toolkit/arcc.js` draws the microprint itself, last.
 
 ## Living specification
 
-The toolkit's configuration and SVG rendering (`toolkit/arcc.js`) are described in [`spec/features/card-toolkit/index.md`](../spec/features/card-toolkit/index.md), written in present tense, with `build/card-toolkit/plan.md` and `tests.md` beside it and `onboarding.json` recording the mapping. It is the only area mapped so far; the pattern's own specification (`SPEC.md`), the render and release scripts and everything else keep their existing documentation and tests as authority. Change mapped behavior spec-first: edit the specification, then the plan and test contract, then a failing test, then the code. The `toolkit` workflow checks the specification layout and onboarding record.
+The toolkit (`toolkit/arcc.js`, `templates.js`, `art.js`, `metrics.js`) is described in [`spec/features/card-toolkit/index.md`](../spec/features/card-toolkit/index.md), with `build/card-toolkit/plan.md` and `tests.md` beside it and `onboarding.json` recording the mapping. The pattern's own specification (`SPEC.md`), the scripts and the studio keep their existing documentation and tests as authority. Change mapped behavior spec-first: edit the specification, then the plan and test contract, then a failing test, then the code. The `toolkit` workflow checks the specification layout and onboarding record.

@@ -7,7 +7,10 @@
     {
       "feature_id": "card-toolkit",
       "paths": [
-        "toolkit/arcc.js"
+        "toolkit/arcc.js",
+        "toolkit/templates.js",
+        "toolkit/art.js",
+        "toolkit/metrics.js"
       ]
     }
   ],
@@ -163,6 +166,90 @@
           "reference": "build/card-toolkit/tests.md"
         }
       ]
+    },
+    "card-toolkit#CT-FR-013": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "toolkit/README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "toolkit/arcc.js"
+        }
+      ]
+    },
+    "card-toolkit#CT-FR-014": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "toolkit/README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "toolkit/arcc.js"
+        }
+      ]
+    },
+    "card-toolkit#CT-FR-015": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "toolkit/README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "toolkit/arcc.js"
+        }
+      ]
+    },
+    "card-toolkit#CT-FR-016": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "toolkit/README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "toolkit/arcc.js"
+        }
+      ]
+    },
+    "card-toolkit#CT-FR-017": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "toolkit/README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "toolkit/arcc.js"
+        }
+      ]
+    },
+    "card-toolkit#CT-FR-018": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "toolkit/README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "toolkit/arcc.js"
+        }
+      ]
+    },
+    "card-toolkit#CT-FR-019": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "toolkit/README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "toolkit/arcc.js"
+        }
+      ]
     }
   },
   "known_defects": [],
@@ -173,8 +260,7 @@
         "card-toolkit#CT-FR-001",
         "card-toolkit#CT-SC-001"
       ],
-      "expected_source": "adopted-existing-test",
-      "reference": "tests/toolkit.test.js::default configuration is valid (+1 more)"
+      "expected_source": "accepted-spec"
     },
     {
       "case": "CT-002",
@@ -206,8 +292,7 @@
         "card-toolkit#CT-FR-005",
         "card-toolkit#CT-SC-001"
       ],
-      "expected_source": "adopted-existing-test",
-      "reference": "tests/toolkit.test.js::unsafe or ambiguous recipe URL is rejected"
+      "expected_source": "accepted-spec"
     },
     {
       "case": "CT-006",
@@ -215,8 +300,7 @@
         "card-toolkit#CT-FR-006",
         "card-toolkit#CT-SC-001"
       ],
-      "expected_source": "adopted-existing-test",
-      "reference": "tests/toolkit.test.js::canonical typography uses only the pinned font families"
+      "expected_source": "accepted-spec"
     },
     {
       "case": "CT-007",
@@ -248,8 +332,7 @@
         "card-toolkit#CT-FR-010",
         "card-toolkit#CT-SC-001"
       ],
-      "expected_source": "adopted-existing-test",
-      "reference": "tests/toolkit.test.js::rendered SVG carries the recipe URL in visible text"
+      "expected_source": "accepted-spec"
     },
     {
       "case": "CT-011",
@@ -257,13 +340,68 @@
         "card-toolkit#CT-FR-011",
         "card-toolkit#CT-SC-001"
       ],
-      "expected_source": "adopted-existing-test",
-      "reference": "tests/toolkit.test.js::renderer is deterministic for the same configuration (+1 more)"
+      "expected_source": "accepted-spec"
     },
     {
       "case": "CT-012",
       "requirements": [
         "card-toolkit#CT-FR-012",
+        "card-toolkit#CT-SC-001"
+      ],
+      "expected_source": "accepted-spec"
+    },
+    {
+      "case": "CT-013",
+      "requirements": [
+        "card-toolkit#CT-FR-013",
+        "card-toolkit#CT-SC-001"
+      ],
+      "expected_source": "accepted-spec"
+    },
+    {
+      "case": "CT-014",
+      "requirements": [
+        "card-toolkit#CT-FR-014",
+        "card-toolkit#CT-SC-001"
+      ],
+      "expected_source": "accepted-spec"
+    },
+    {
+      "case": "CT-015",
+      "requirements": [
+        "card-toolkit#CT-FR-015",
+        "card-toolkit#CT-SC-001"
+      ],
+      "expected_source": "accepted-spec"
+    },
+    {
+      "case": "CT-016",
+      "requirements": [
+        "card-toolkit#CT-FR-016",
+        "card-toolkit#CT-SC-001"
+      ],
+      "expected_source": "accepted-spec"
+    },
+    {
+      "case": "CT-017",
+      "requirements": [
+        "card-toolkit#CT-FR-017",
+        "card-toolkit#CT-SC-001"
+      ],
+      "expected_source": "accepted-spec"
+    },
+    {
+      "case": "CT-018",
+      "requirements": [
+        "card-toolkit#CT-FR-018",
+        "card-toolkit#CT-SC-001"
+      ],
+      "expected_source": "accepted-spec"
+    },
+    {
+      "case": "CT-019",
+      "requirements": [
+        "card-toolkit#CT-FR-019",
         "card-toolkit#CT-SC-001"
       ],
       "expected_source": "accepted-spec"
