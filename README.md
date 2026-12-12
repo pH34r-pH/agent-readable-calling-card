@@ -14,6 +14,8 @@ A person can save, share, embed, screenshot, or paste the card into the AI assis
 
 > The image stays stable. The public profile it resolves can change with the arc of a career.
 
+[Make a test card offline and trace the visible recipe instruction](docs/architecture-guide.md)
+
 ## Why a calling card?
 
 Traditional calling cards were portable identity artifacts: something small enough to leave behind, useful without infrastructure, and meaningful before any further conversation happened. ARCC keeps that property while adding an agent-readable layer.
@@ -107,6 +109,7 @@ The software-defined-art research and rationale are in [`research/software-defin
 README.md
 SPEC.md
 docs/
+  architecture-guide.md
   design.md
 research/
   software-defined-art.md
