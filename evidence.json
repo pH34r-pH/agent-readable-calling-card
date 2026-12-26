@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "kind": "requirement-evidence",
+  "revision": "b4170602949688f2cea32d261e4c2c14a8af1697",
+  "features": [
+    "card-toolkit"
+  ],
+  "cases": {
+    "CT-001": {
+      "requirements": [
+        "card-toolkit#CT-FR-001",
+        "card-toolkit#CT-SC-001"
+      ]
+    },
+    "CT-002": {
+      "requirements": [
+        "card-toolkit#CT-FR-002",
+        "card-toolkit#CT-SC-001"
+      ]
+    },
+    "CT-003": {
+      "requirements": [
+        "card-toolkit#CT-FR-003",
+        "card-toolkit#CT-SC-001"
+      ]
+    },
+    "CT-004": {
+      "requirements": [
+        "card-toolkit#CT-FR-004",
+        "card-toolkit#CT-SC-001"
+      ]
+    },
+    "CT-005": {
+      "requirements": [
+        "card-toolkit#CT-FR-005",
+        "card-toolkit#CT-SC-001"
+      ]
+    },
+    "CT-006": {
+      "requirements": [
+        "card-toolkit#CT-FR-006",
+        "card-toolkit#CT-SC-001"
+      ]
+    },
+    "CT-007": {
+      "requirements": [
+        "card-toolkit#CT-FR-007",
+        "card-toolkit#CT-SC-001"
+      ]
+    },
+    "CT-008": {
+      "requirements": [
+        "card-toolkit#CT-FR-008",
+        "card-toolkit#CT-SC-001"
+      ]
+    },
+    "CT-009": {
+      "requirements": [
+        "card-toolkit#CT-FR-009",
+        "card-toolkit#CT-SC-001"
+      ]
+    },
+    "CT-010": {
+      "requirements": [
+        "card-toolkit#CT-FR-010",
+        "card-toolkit#CT-SC-001"
+      ]
+    },
+    "CT-011": {
+      "requirements": [
+        "card-toolkit#CT-FR-011",
+        "card-toolkit#CT-SC-001"
+      ]
+    },
+    "CT-012": {
+      "requirements": [
+        "card-toolkit#CT-FR-012",
+        "card-toolkit#CT-SC-001"
+      ]
+    }
+  },
+  "tasks": {},
+  "results": null
+}
