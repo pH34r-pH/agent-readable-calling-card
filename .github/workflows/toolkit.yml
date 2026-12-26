@@ -28,3 +28,41 @@ jobs:
           test -s dist/card.svg
           test -s dist/card.png
           sha256sum dist/card.png
+
+  pages:
+    needs: test-render
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Stage only the public landing page and browser toolkit
+        run: |
+          set -eu
+          mkdir -p _site/toolkit/studio
+          cp index.html _site/
+          cp toolkit/arcc.js toolkit/tokens.css _site/toolkit/
+          cp toolkit/studio/index.html _site/toolkit/studio/
+          grep -Fq 'href="toolkit/tokens.css"' _site/index.html
+          grep -Fq 'href="../tokens.css"' _site/toolkit/studio/index.html
+          test -s _site/toolkit/tokens.css
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: pages
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    concurrency: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: publish
