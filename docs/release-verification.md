@@ -38,6 +38,14 @@ last and emits a `prepared-unsigned` receipt that binds the plan and release
 manifest. The plan stays with the reviewed inputs. The signature is added
 separately by the approved signer.
 
+The exported `stageRelease(inputs, pin, revision, destination, now, checkout)`
+requires the reviewed checkout root as its last argument. The CLI uses its
+own repository root. Both paths check that HEAD matches the reviewed revision,
+the index matches HEAD and tracked working files match the index. A missing
+checkout or a different committed configuration stops staging before any
+bundle is written. A prepared bundle is unsigned. Keep its approval, signing
+and publication decisions separate.
+
 ## Release manifest version 1
 
 The stager writes `release.json` as UTF-8 JSON with two spaces of indentation

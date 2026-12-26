@@ -351,29 +351,50 @@ function reviewedInputs(t) {
   const { directory, root, manifest } = stagedRelease(t);
   const inputs = path.join(directory, "reviewed");
   const destination = path.join(directory, "unsigned");
+  const checkout = path.join(directory, "checkout");
+  const globalConfig = path.join(directory, "empty-gitconfig");
+  const hooks = path.join(directory, "empty-hooks");
+  fs.mkdirSync(checkout);
+  fs.mkdirSync(hooks);
+  fs.writeFileSync(globalConfig, "");
+  const git = (...args) => {
+    const result = spawnSync("git", ["-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+      "-c", "commit.gpgsign=false", "-c", `core.hooksPath=${hooks}`, ...args], {
+      cwd: checkout, encoding: "utf8", env: { ...process.env, GIT_CONFIG_GLOBAL: globalConfig,
+        GIT_CONFIG_NOSYSTEM: "1", GIT_TERMINAL_PROMPT: "0" }
+    });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.trim();
+  };
+  git("init", "-q");
+  fs.writeFileSync(path.join(checkout, "card.json"), config);
+  git("add", "card.json");
+  git("commit", "-qm", "synthetic reviewed config");
+  const revision = git("rev-parse", "HEAD");
   fs.mkdirSync(path.join(inputs, "sources"), { recursive: true });
   for (const name of ["card.json", "card.md", "sources/example.md"]) {
     fs.copyFileSync(path.join(root, name), path.join(inputs, name));
   }
   const { renderManifestSha256: _render, transformations: _steps, ...reviewed } = manifest;
-  const plan = { ...reviewed, configuration: { file: "card.json", sha256: sha256(config) } };
+  const plan = { ...reviewed, sourceRevision: revision,
+    configuration: { file: "card.json", sha256: sha256(config) } };
   function writePlan() {
     const bytes = Buffer.from(JSON.stringify(plan, null, 2) + "\n");
     fs.writeFileSync(path.join(inputs, "stage-plan.json"), bytes);
     return sha256(bytes);
   }
-  return { inputs, destination, plan, writePlan };
+  return { inputs, destination, plan, writePlan, checkout, revision, git };
 }
 
 test("a staged bundle reproduces byte for byte and passes the existing verifier after signing", t => {
-  const { inputs, destination, writePlan } = reviewedInputs(t);
+  const { inputs, destination, writePlan, checkout, revision } = reviewedInputs(t);
   const pin = writePlan();
-  const receipt = stageRelease(inputs, pin, REVISION, destination, NOW);
+  const receipt = stageRelease(inputs, pin, revision, destination, NOW, checkout);
   assert.deepEqual(fs.readdirSync(destination).sort(), [
     "card.json", "card.manifest.json", "card.md", "card.png", "card.svg", "release.json", "sources"
   ]);
   const second = destination + "-repeat";
-  assert.deepEqual(stageRelease(inputs, pin, REVISION, second, NOW), receipt);
+  assert.deepEqual(stageRelease(inputs, pin, revision, second, NOW, checkout), receipt);
   for (const name of [
     "card.json", "card.manifest.json", "card.md", "card.png", "card.svg",
     "release.json", "sources/example.md"
@@ -382,11 +403,11 @@ test("a staged bundle reproduces byte for byte and passes the existing verifier 
   }
   const manifest = fs.readFileSync(path.join(destination, "release.json"));
   assert.deepEqual(receipt, {
-    sourceRevision: REVISION, planSha256: pin, manifestSha256: sha256(manifest), status: "prepared-unsigned"
+    sourceRevision: revision, planSha256: pin, manifestSha256: sha256(manifest), status: "prepared-unsigned"
   });
   fs.writeFileSync(path.join(destination, "release.sig"), crypto.sign(null, manifest, privateKey));
-  assert.deepEqual(verifyRelease(destination, publicKey, REVISION, NOW), {
-    sourceRevision: REVISION, manifestSha256: receipt.manifestSha256
+  assert.deepEqual(verifyRelease(destination, publicKey, revision, NOW), {
+    sourceRevision: revision, manifestSha256: receipt.manifestSha256
   });
 });
 
@@ -418,19 +439,66 @@ test("staging rejects changed or invalid reviewed inputs before creating a bundl
     await t.test(description, child => {
       const fixture = reviewedInputs(child);
       const pin = change(fixture);
-      assert.throws(() => stageRelease(fixture.inputs, pin, REVISION, fixture.destination, NOW), expected);
+      assert.throws(() => stageRelease(fixture.inputs, pin, fixture.revision, fixture.destination, NOW, fixture.checkout), expected);
       assert.equal(fs.existsSync(fixture.destination), false);
     });
   }
 });
 
+test("staging requires an explicit reviewed checkout", t => {
+  const { inputs, destination, writePlan, revision } = reviewedInputs(t);
+  assert.throws(() => stageRelease(inputs, writePlan(), revision, destination, NOW), /checkout/i);
+  assert.equal(fs.existsSync(destination), false);
+});
+
+test("staging rejects a reviewed revision different from checkout HEAD", t => {
+  const { inputs, destination, writePlan, checkout, revision, git } = reviewedInputs(t);
+  const pin = writePlan();
+  fs.writeFileSync(path.join(checkout, "other.txt"), "Synthetic later revision\n");
+  git("add", "other.txt");
+  git("commit", "-qm", "synthetic later revision");
+  assert.throws(() => stageRelease(inputs, pin, revision, destination, NOW, checkout), /reviewed Git revision/);
+  assert.equal(fs.existsSync(destination), false);
+});
+
+test("staging rejects tracked changes in the worktree or index", async t => {
+  for (const mode of ["worktree", "index", "index with restored working file"]) {
+    await t.test(mode, child => {
+      const { inputs, destination, writePlan, checkout, revision, git } = reviewedInputs(child);
+      const pin = writePlan();
+      fs.writeFileSync(path.join(checkout, "card.json"), "synthetic tracked change\n");
+      if (mode.startsWith("index")) git("add", "card.json");
+      if (mode === "index with restored working file") fs.writeFileSync(path.join(checkout, "card.json"), config);
+      assert.throws(() => stageRelease(inputs, pin, revision, destination, NOW, checkout), /clean reviewed checkout/);
+      assert.equal(fs.existsSync(destination), false);
+    });
+  }
+});
+
+test("a nested directory cannot narrow the reviewed checkout", t => {
+  const { inputs, destination, writePlan, checkout, revision } = reviewedInputs(t);
+  const nested = path.join(checkout, "subdirectory");
+  fs.mkdirSync(nested);
+  assert.throws(() => stageRelease(inputs, writePlan(), revision, destination, NOW, nested), /checkout root/);
+  assert.equal(fs.existsSync(destination), false);
+});
+
+test("staging rejects a repinned configuration that differs from the clean reviewed blob", t => {
+  const { inputs, destination, writePlan, plan, checkout, revision } = reviewedInputs(t);
+  const different = Buffer.from(JSON.stringify({ recipeUrl, title: "Synthetic alternate" }));
+  fs.writeFileSync(path.join(inputs, "card.json"), different);
+  plan.configuration.sha256 = sha256(different);
+  assert.throws(() => stageRelease(inputs, writePlan(), revision, destination, NOW, checkout), /reviewed Git file/);
+  assert.equal(fs.existsSync(destination), false);
+});
+
 test("staging preserves an existing destination and can retry after an interrupted write", t => {
-  const { inputs, destination, writePlan } = reviewedInputs(t);
+  const { inputs, destination, writePlan, checkout, revision } = reviewedInputs(t);
   const pin = writePlan();
   const existing = destination + "-existing";
   fs.mkdirSync(existing);
   fs.writeFileSync(path.join(existing, "keep.txt"), "Existing bundle");
-  assert.throws(() => stageRelease(inputs, pin, REVISION, existing, NOW), /EEXIST/);
+  assert.throws(() => stageRelease(inputs, pin, revision, existing, NOW, checkout), /EEXIST/);
   assert.deepEqual(fs.readdirSync(existing), ["keep.txt"]);
   assert.equal(fs.readFileSync(path.join(existing, "keep.txt"), "utf8"), "Existing bundle");
 
@@ -441,10 +509,10 @@ test("staging preserves an existing destination and can retry after an interrupt
       if (typeof args[0] === "number" && ++writes === 3) throw new Error("Synthetic write failure");
       return write(...args);
     };
-    assert.throws(() => stageRelease(inputs, pin, REVISION, destination, NOW), /Synthetic write failure/);
+    assert.throws(() => stageRelease(inputs, pin, revision, destination, NOW, checkout), /Synthetic write failure/);
   } finally {
     fs.writeFileSync = write;
   }
   assert.equal(fs.existsSync(destination), false);
-  assert.equal(stageRelease(inputs, pin, REVISION, destination, NOW).status, "prepared-unsigned");
+  assert.equal(stageRelease(inputs, pin, revision, destination, NOW, checkout).status, "prepared-unsigned");
 });
