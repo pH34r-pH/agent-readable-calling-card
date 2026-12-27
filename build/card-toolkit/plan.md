@@ -40,7 +40,7 @@ Other code relies on these names and formats.
 - **Configuration format.** The version 0 JSON object of CT-FR-001 to CT-FR-008, as in `toolkit/card.example.json`.
 - **Output.** The SVG text of CT-FR-011, the input of the canonical rasterization.
 - **Error text.** The messages quoted in the feature specification, which the render script, the studio page and tests match by substring.
-- **Change gate.** The `toolkit` workflow runs `npm test`, which includes the specification cases, and a step in the same job checks the specification layout and onboarding record.
+- The `toolkit` workflow runs `npm test`, including the specification cases. The separate `Specification layout` workflow validates the specification and onboarding record.
 
 ## Prior-art decisions
 
