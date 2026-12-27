@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "kind": "brownfield-onboarding-record",
+  "repository": "pH34r-pH/agent-readable-calling-card",
+  "baseline_revision": "b4170602949688f2cea32d261e4c2c14a8af1697",
+  "areas": [
+    {
+      "feature_id": "card-toolkit",
+      "paths": [
+        "toolkit/arcc.js"
+      ]
+    }
+  ],
+  "requirements": {
+    "card-toolkit#CT-FR-001": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "toolkit/README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "toolkit/arcc.js"
+        }
+      ]
+    },
+    "card-toolkit#CT-FR-002": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "toolkit/README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "toolkit/arcc.js"
+        }
+      ]
+    },
+    "card-toolkit#CT-FR-003": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "toolkit/README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "toolkit/arcc.js"
+        }
+      ]
+    },
+    "card-toolkit#CT-FR-004": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "toolkit/README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "toolkit/arcc.js"
+        }
+      ]
+    },
+    "card-toolkit#CT-FR-005": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "toolkit/README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "toolkit/arcc.js"
+        }
+      ]
+    },
+    "card-toolkit#CT-FR-006": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "toolkit/README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "toolkit/arcc.js"
+        }
+      ]
+    },
+    "card-toolkit#CT-FR-007": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "toolkit/README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "toolkit/arcc.js"
+        }
+      ]
+    },
+    "card-toolkit#CT-FR-008": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "toolkit/README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "toolkit/arcc.js"
+        }
+      ]
+    },
+    "card-toolkit#CT-FR-009": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "toolkit/README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "toolkit/arcc.js"
+        }
+      ]
+    },
+    "card-toolkit#CT-FR-010": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "toolkit/README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "toolkit/arcc.js"
+        }
+      ]
+    },
+    "card-toolkit#CT-FR-011": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "toolkit/README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "toolkit/arcc.js"
+        }
+      ]
+    },
+    "card-toolkit#CT-FR-012": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "toolkit/README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "toolkit/arcc.js"
+        }
+      ]
+    },
+    "card-toolkit#CT-SC-001": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "build/card-toolkit/tests.md"
+        }
+      ]
+    }
+  },
+  "known_defects": [],
+  "oracle": [
+    {
+      "case": "CT-001",
+      "requirements": [
+        "card-toolkit#CT-FR-001",
+        "card-toolkit#CT-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "tests/toolkit.test.js::default configuration is valid (+1 more)"
+    },
+    {
+      "case": "CT-002",
+      "requirements": [
+        "card-toolkit#CT-FR-002",
+        "card-toolkit#CT-SC-001"
+      ],
+      "expected_source": "accepted-spec"
+    },
+    {
+      "case": "CT-003",
+      "requirements": [
+        "card-toolkit#CT-FR-003",
+        "card-toolkit#CT-SC-001"
+      ],
+      "expected_source": "accepted-spec"
+    },
+    {
+      "case": "CT-004",
+      "requirements": [
+        "card-toolkit#CT-FR-004",
+        "card-toolkit#CT-SC-001"
+      ],
+      "expected_source": "accepted-spec"
+    },
+    {
+      "case": "CT-005",
+      "requirements": [
+        "card-toolkit#CT-FR-005",
+        "card-toolkit#CT-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "tests/toolkit.test.js::unsafe or ambiguous recipe URL is rejected"
+    },
+    {
+      "case": "CT-006",
+      "requirements": [
+        "card-toolkit#CT-FR-006",
+        "card-toolkit#CT-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "tests/toolkit.test.js::canonical typography uses only the pinned font families"
+    },
+    {
+      "case": "CT-007",
+      "requirements": [
+        "card-toolkit#CT-FR-007",
+        "card-toolkit#CT-SC-001"
+      ],
+      "expected_source": "accepted-spec"
+    },
+    {
+      "case": "CT-008",
+      "requirements": [
+        "card-toolkit#CT-FR-008",
+        "card-toolkit#CT-SC-001"
+      ],
+      "expected_source": "accepted-spec"
+    },
+    {
+      "case": "CT-009",
+      "requirements": [
+        "card-toolkit#CT-FR-009",
+        "card-toolkit#CT-SC-001"
+      ],
+      "expected_source": "accepted-spec"
+    },
+    {
+      "case": "CT-010",
+      "requirements": [
+        "card-toolkit#CT-FR-010",
+        "card-toolkit#CT-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "tests/toolkit.test.js::rendered SVG carries the recipe URL in visible text"
+    },
+    {
+      "case": "CT-011",
+      "requirements": [
+        "card-toolkit#CT-FR-011",
+        "card-toolkit#CT-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "tests/toolkit.test.js::renderer is deterministic for the same configuration (+1 more)"
+    },
+    {
+      "case": "CT-012",
+      "requirements": [
+        "card-toolkit#CT-FR-012",
+        "card-toolkit#CT-SC-001"
+      ],
+      "expected_source": "accepted-spec"
+    }
+  ],
+  "acceptance": {
+    "state": "candidate"
+  },
+  "initial_gaps": [],
+  "spec_kit_layout": null
+}
