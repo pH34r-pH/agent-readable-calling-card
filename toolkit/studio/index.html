@@ -1,173 +1,239 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-register="instrument" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ARCC Studio</title>
+<script>
+  (function () {
+    var theme;
+    try { theme = localStorage.getItem("arcc-theme"); } catch (error) {}
+    if (theme !== "light" && theme !== "dark") {
+      theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
+    document.documentElement.dataset.theme = theme;
+  })();
+</script>
+<link rel="stylesheet" href="../tokens.css">
 <style>
-  :root {
-    color-scheme: dark;
-    --bg: #0b0d11;
-    --panel: #12161d;
-    --panel-2: #171c25;
-    --text: #eef1f5;
-    --muted: #9aa5b4;
-    --line: #29313e;
-    --focus: #9ab7ff;
-  }
-  * { box-sizing: border-box; }
+  /* Instrument register, mode M2: edge-to-edge stage and collapsible inspector.
+     Breakpoints are the M3 window classes (600 / 840 / 1200 / 1600). */
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  html, body { height: 100%; }
   body {
     margin: 0;
-    min-height: 100vh;
-    background:
-      radial-gradient(circle at 80% 0%, rgba(96,124,180,.12), transparent 36rem),
-      var(--bg);
-    color: var(--text);
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-productive);
+    line-height: var(--leading-productive);
   }
   header {
+    flex: none;
     display: flex;
-    gap: 1rem;
-    align-items: baseline;
-    padding: 1.4rem clamp(1rem, 3vw, 2.5rem);
-    border-bottom: 1px solid var(--line);
+    align-items: center;
+    gap: var(--sp-4);
+    min-height: calc(var(--header-h) + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) max(var(--sp-5), env(safe-area-inset-right)) 0 max(var(--sp-5), env(safe-area-inset-left));
+    border-bottom: var(--rail) solid var(--line);
   }
-  header strong { font-size: 1.1rem; letter-spacing: .08em; }
-  header span { color: var(--muted); font-size: .9rem; }
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    color: var(--ink);
+    font: 700 1.125rem/1 var(--font-display);
+    letter-spacing: .085em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .subtitle { display: none; }
+  .header-actions { margin-left: auto; }
   main {
-    display: grid;
-    grid-template-columns: minmax(18rem, 24rem) 1fr;
-    min-height: calc(100vh - 4.5rem);
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
   }
+  .stage {
+    flex: 1;
+    min-width: 0;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface-recessed);
+  }
+  .canvas {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    margin: var(--sp-5) max(var(--sp-5), env(safe-area-inset-right)) var(--sp-4) max(var(--sp-5), env(safe-area-inset-left));
+  }
+  #card { position: absolute; inset: 0; }
+  /* The viewBox letterboxes any canvas size inside the stage. */
+  #card svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 var(--sp-4) var(--sp-6) rgba(0, 0, 0, .28)); }
+  .readouts {
+    flex: none;
+    justify-content: space-between;
+    padding: var(--sp-3) max(var(--sp-5), env(safe-area-inset-right)) var(--sp-3) max(var(--sp-5), env(safe-area-inset-left));
+    border-top: var(--rail) solid var(--line);
+  }
+  #status {
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--muted);
+    font: var(--text-meta)/1.45 var(--font-mono);
+  }
+  #status.error { color: var(--danger); }
   aside {
-    padding: 1.3rem;
-    border-right: 1px solid var(--line);
-    background: rgba(18,22,29,.82);
+    order: 1;
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: 55%;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--sp-5) max(var(--sp-5), env(safe-area-inset-right)) max(var(--sp-5), env(safe-area-inset-bottom)) max(var(--sp-5), env(safe-area-inset-left));
+    border-top: var(--rail) solid var(--accent);
+    background: var(--surface);
+    --stack-gap: var(--sp-6);
   }
-  section.preview {
-    padding: clamp(1rem, 4vw, 4rem);
-    display: grid;
-    align-content: center;
-    gap: 1.25rem;
-  }
-  .card-shell {
-    width: min(100%, 70rem);
-    margin-inline: auto;
-    border-radius: 1.2rem;
-    overflow: hidden;
-    box-shadow: 0 2rem 7rem rgba(0,0,0,.36);
-    background: #090b0e;
-  }
-  #card svg { width: 100%; height: auto; display: block; }
+  aside > * { flex: none; }
   fieldset {
-    margin: 0 0 1rem;
-    padding: 1rem;
-    border: 1px solid var(--line);
-    border-radius: .8rem;
-    background: var(--panel);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    --stack-gap: var(--sp-4);
   }
   legend {
-    padding: 0 .4rem;
-    color: #cdd5e2;
-    font-size: .78rem;
-    font-weight: 700;
-    letter-spacing: .08em;
-    text-transform: uppercase;
+    width: 100%;
+    margin-bottom: var(--sp-4);
+    padding: 0 0 var(--sp-2);
+    border-bottom: var(--rail) solid var(--line);
   }
   label {
     display: grid;
-    gap: .4rem;
-    margin: .72rem 0;
+    gap: var(--sp-2);
+    min-width: 0;
     color: var(--muted);
-    font-size: .82rem;
   }
-  input[type="text"], input[type="url"], input[type="number"] {
+  input[type="text"], input[type="url"] {
     width: 100%;
-    border: 1px solid var(--line);
-    border-radius: .55rem;
-    padding: .7rem .75rem;
-    color: var(--text);
-    background: var(--panel-2);
-    outline: none;
+    min-height: var(--touch-min);
+    padding: var(--sp-3) var(--sp-4);
+    border: var(--rail) solid var(--line);
+    border-radius: var(--radius);
+    color: var(--ink);
+    background: var(--bg);
+    /* 16px stops iOS from zooming the page on focus. */
+    font: 1rem var(--font-sans);
   }
-  input:focus { border-color: var(--focus); }
-  input[type="range"] { width: 100%; }
+  input:focus { border-color: var(--accent); }
+  input[type="range"] { width: 100%; height: var(--touch-min); margin: 0; accent-color: var(--accent); }
   input[type="color"] {
     width: 100%;
-    height: 2.4rem;
-    padding: .2rem;
-    border: 1px solid var(--line);
-    border-radius: .55rem;
-    background: var(--panel-2);
+    height: var(--touch-min);
+    padding: var(--sp-2);
+    border: var(--rail) solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg);
+    cursor: pointer;
   }
   .two {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: .7rem;
+    gap: var(--sp-4);
   }
   .value {
     float: right;
-    color: var(--text);
+    color: var(--ink);
+    font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
   .actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: .6rem;
+    gap: var(--sp-3);
   }
   button, .file-button {
-    border: 1px solid var(--line);
-    border-radius: .6rem;
-    padding: .72rem .8rem;
-    background: var(--panel-2);
-    color: var(--text);
+    min-width: var(--touch-min);
+    min-height: var(--touch-min);
+    padding: var(--sp-3) var(--sp-4);
+    border: var(--rail) solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
     cursor: pointer;
-    font: inherit;
+    font: 600 var(--text-productive)/1.2 var(--font-sans);
     text-align: center;
   }
-  button:hover, .file-button:hover { border-color: #596679; }
-  .primary {
-    background: #e8edf7;
-    border-color: #e8edf7;
-    color: #101319;
-    font-weight: 650;
-  }
-  .file-button input { display: none; }
-  .hint, #status {
+  button:hover, .file-button:hover { border-color: var(--accent); }
+  #inspectorToggle[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .primary:hover { background: var(--accent-strong); }
+  .file-button { display: grid; place-items: center; position: relative; color: var(--ink); }
+  .file-button input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .file-button:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .hint, .preview-note {
+    margin: 0;
     color: var(--muted);
-    font-size: .78rem;
-    line-height: 1.45;
+    font-size: .8125rem;
   }
-  #status.error { color: #ff9f9f; }
-  .preview-note {
-    width: min(100%, 70rem);
-    margin-inline: auto;
-    color: var(--muted);
-    font-size: .8rem;
-    line-height: 1.5;
+  .preview-note strong { color: var(--ink); }
+  code { font-family: var(--font-mono); }
+
+  @media (min-width: 600px) {
+    .subtitle { display: inline; }
+    main { flex-direction: row; }
+    aside {
+      order: 0;
+      flex: none;
+      width: 300px;
+      max-height: none;
+      border-top: 0;
+      border-right: var(--rail) solid var(--line);
+      padding-right: var(--sp-5);
+    }
+    .stage { min-height: 240px; }
+    .canvas { margin: var(--sp-6); }
+    .readouts { padding-left: var(--sp-6); }
   }
-  code {
-    color: #d9e3ff;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  @media (min-width: 840px) {
+    aside { width: 340px; }
+    .canvas { margin: var(--sp-7); }
+    .readouts { padding-left: var(--sp-7); padding-right: max(var(--sp-7), env(safe-area-inset-right)); }
   }
-  @media (max-width: 820px) {
-    main { grid-template-columns: 1fr; }
-    aside { border-right: 0; border-bottom: 1px solid var(--line); }
-    section.preview { min-height: 55vh; }
+  @media (min-width: 1200px) {
+    aside { width: 384px; }
+    .canvas { margin: var(--sp-9); }
+  }
+  @media (min-width: 1600px) {
+    aside { width: 420px; }
+    .canvas { margin: var(--sp-10); }
   }
 </style>
 </head>
 <body>
 <header>
-  <strong>ARCC STUDIO</strong>
-  <span>Agent-Readable Calling Card</span>
+  <a class="wordmark" href="../../index.html">ARCC STUDIO</a>
+  <span class="subtitle meta-rail">Agent-Readable Calling Card</span>
+  <div class="header-actions inline">
+    <button type="button" id="themeToggle"></button>
+    <button type="button" id="inspectorToggle" aria-controls="inspector" aria-expanded="true">Inspector</button>
+  </div>
 </header>
 
 <main>
-  <aside>
-    <fieldset>
-      <legend>Identity</legend>
+  <aside id="inspector" class="stack" aria-label="Inspector">
+    <fieldset class="stack">
+      <legend class="meta-rail">Identity</legend>
       <label>
         Name
         <input id="name" type="text" autocomplete="name">
@@ -183,8 +249,8 @@
       <p class="hint">The recipe URL is part of the rendered microprint. ARCC Studio requires HTTPS.</p>
     </fieldset>
 
-    <fieldset>
-      <legend>Palette</legend>
+    <fieldset class="stack">
+      <legend class="meta-rail">Palette</legend>
       <div class="two">
         <label>Background <input id="background" type="color"></label>
         <label>Text <input id="foreground" type="color"></label>
@@ -193,51 +259,53 @@
       </div>
     </fieldset>
 
-    <fieldset>
-      <legend>Arc / machine layer</legend>
+    <fieldset class="stack">
+      <legend class="meta-rail">Arc / machine layer</legend>
       <label>
-        Microprint size <span class="value" id="microprintSizeValue"></span>
+        <span>Microprint size <span class="value" id="microprintSizeValue"></span></span>
         <input id="microprintSize" type="range" min="10" max="34" step="1">
       </label>
       <label>
-        Letter spacing <span class="value" id="letterSpacingValue"></span>
+        <span>Letter spacing <span class="value" id="letterSpacingValue"></span></span>
         <input id="letterSpacing" type="range" min="0" max="6" step=".1">
       </label>
       <label>
-        Arc height <span class="value" id="arcHeightValue"></span>
+        <span>Arc height <span class="value" id="arcHeightValue"></span></span>
         <input id="arcHeight" type="range" min="420" max="840" step="10">
       </label>
       <label>
-        Arc line opacity <span class="value" id="lineOpacityValue"></span>
+        <span>Arc line opacity <span class="value" id="lineOpacityValue"></span></span>
         <input id="lineOpacity" type="range" min="0" max="1" step=".05">
       </label>
       <label>
-        Microprint opacity <span class="value" id="microprintOpacityValue"></span>
+        <span>Microprint opacity <span class="value" id="microprintOpacityValue"></span></span>
         <input id="microprintOpacity" type="range" min=".2" max="1" step=".05">
       </label>
       <p class="hint">Small is not automatically better. ARCC's interoperability study should determine the quietest machine layer that remains readable after copy/paste, screenshots, scaling, and compression.</p>
     </fieldset>
 
-    <fieldset>
-      <legend>Files</legend>
+    <fieldset class="stack">
+      <legend class="meta-rail">Files</legend>
       <div class="actions">
-        <button id="downloadSvg" class="primary">Download SVG</button>
-        <button id="downloadPng">Download PNG</button>
-        <button id="downloadJson">Save config</button>
+        <button type="button" id="downloadSvg" class="primary">Download SVG</button>
+        <button type="button" id="downloadPng">Download PNG</button>
+        <button type="button" id="downloadJson">Save config</button>
         <label class="file-button">Load config<input id="loadJson" type="file" accept=".json,application/json"></label>
-        <button id="reset">Reset</button>
+        <button type="button" id="reset">Reset</button>
       </div>
+      <p class="preview-note">
+        The stage is a convenience preview. <strong>The SVG/config are the editable source.</strong>
+        The browser resolves the named font families locally, while the repository's <code>resvg</code>-based CLI loads pinned font files and disables system-font lookup for canonical PNG output. Browser PNG export is for casual use; CLI output includes a provenance manifest.
+      </p>
     </fieldset>
-
-    <p id="status">Ready.</p>
   </aside>
 
-  <section class="preview">
-    <div class="card-shell"><div id="card"></div></div>
-    <p class="preview-note">
-      This is a convenience preview. <strong>The SVG/config are the editable source.</strong>
-      The browser resolves the named font families locally, while the repository's <code>resvg</code>-based CLI loads pinned font files and disables system-font lookup for canonical PNG output. Browser PNG export is for casual use; CLI output includes a provenance manifest.
-    </p>
+  <section class="stage" aria-label="Card preview">
+    <div class="canvas"><div id="card"></div></div>
+    <div class="readouts inline">
+      <p id="status" role="status">Ready.</p>
+      <span class="meta-rail" id="readout"></span>
+    </div>
   </section>
 </main>
 
@@ -321,6 +389,8 @@
     try {
       const svg = ARCC.renderSvg(config);
       $("card").innerHTML = svg;
+      $("readout").textContent = config.canvas.width + " × " + config.canvas.height +
+        " · micro " + config.arc.microprintSize + " px";
       status("Preview is valid.");
       return svg;
     } catch (error) {
@@ -428,6 +498,31 @@
     status("Reset to the ARCC starter card.");
   });
 
+  const root = document.documentElement;
+  const themeToggle = $("themeToggle");
+  function labelTheme() {
+    const next = root.dataset.theme === "dark" ? "Light" : "Dark";
+    themeToggle.textContent = next;
+    themeToggle.setAttribute("aria-label", next + " theme");
+  }
+  themeToggle.addEventListener("click", function () {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("arcc-theme", root.dataset.theme); } catch (error) {}
+    labelTheme();
+  });
+
+  const inspectorToggle = $("inspectorToggle");
+  function setInspector(open) {
+    $("inspector").hidden = !open;
+    inspectorToggle.setAttribute("aria-expanded", String(open));
+  }
+  inspectorToggle.addEventListener("click", function () {
+    setInspector($("inspector").hidden);
+  });
+
+  labelTheme();
+  // Compact windows start on the card; wider ones start with both panes.
+  setInspector(matchMedia("(min-width: 600px)").matches);
   syncControls();
   render();
 })();

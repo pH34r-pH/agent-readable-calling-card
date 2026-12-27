@@ -9,6 +9,8 @@ It has two entry points:
 
 Both work on the same underlying representation: structured configuration plus ordinary SVG.
 
+[Walk through a Studio export and see how the reader uses it](../docs/architecture-guide.md)
+
 ## Open the studio
 
 Open `toolkit/studio/index.html` in a modern browser.

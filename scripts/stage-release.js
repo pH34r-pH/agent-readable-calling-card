@@ -58,15 +58,14 @@ function stageRelease(inputs, planSha256, expectedRevision, destination, now = D
   checkFields(plan.configuration, ["file", "sha256"], "Reviewed card configuration");
   checkConfigLabel(plan.configuration.file);
   const sourceNames = checkReleaseEvidence(plan, expectedRevision, now);
+  const cwd = checkReviewedCheckout(expectedRevision, checkout);
   const files = readReviewedSnapshots(inputs, INPUTS, plan, sourceNames);
   const config = readBundleFile(inputs, "card.json", MAX_CONFIG_BYTES);
   checkDigest(config, plan.configuration.sha256, "Card configuration");
-  if (checkout !== undefined) {
-    const sourceConfig = execFileSync("git", [
-      "cat-file", "blob", expectedRevision + ":" + plan.configuration.file
-    ], { cwd: checkout, maxBuffer: MAX_CONFIG_BYTES + 1, stdio: ["ignore", "pipe", "ignore"] });
-    requireCondition(sourceConfig.equals(config), "Card configuration differs from the reviewed Git file");
-  }
+  const sourceConfig = execFileSync("git", [
+    "cat-file", "blob", expectedRevision + ":" + plan.configuration.file
+  ], { cwd, maxBuffer: MAX_CONFIG_BYTES + 1, stdio: ["ignore", "pipe", "ignore"] });
+  requireCondition(sourceConfig.equals(config), "Card configuration differs from the reviewed Git file");
   const rendered = renderCard(config, plan.configuration.file);
   requireCondition(rendered.recipeUrl === plan.recipe.url, "Card and release refer to different recipes");
   requireCondition(
@@ -99,12 +98,19 @@ function stageRelease(inputs, planSha256, expectedRevision, destination, now = D
   };
 }
 
-function checkReviewedCheckout(expectedRevision) {
-  const cwd = path.resolve(__dirname, "..");
-  const current = execFileSync("git", ["rev-parse", "--verify", "HEAD"], { cwd, encoding: "utf8" });
+function checkReviewedCheckout(expectedRevision, checkout) {
+  requireCondition(typeof checkout === "string" && checkout.length > 0 && fs.lstatSync(checkout).isDirectory(),
+    "Supply the reviewed checkout root");
+  const cwd = path.resolve(checkout);
+  const read = { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] };
+  const prefix = execFileSync("git", ["rev-parse", "--show-prefix"], read);
+  requireCondition(prefix.trimEnd() === "", "Supply the reviewed checkout root");
+  const current = execFileSync("git", ["rev-parse", "--verify", "HEAD"], read);
   requireCondition(current.trim() === expectedRevision, "Checkout differs from the reviewed Git revision");
   try {
-    execFileSync("git", ["diff", "HEAD", "--quiet", "--"], { cwd, stdio: "ignore" });
+    // Compare each boundary. The working file can match HEAD while the index differs.
+    execFileSync("git", ["diff", "--quiet", "--cached", "HEAD", "--"], read);
+    execFileSync("git", ["diff", "--quiet", "--"], read);
   } catch {
     throw new Error("Use a clean reviewed checkout to stage a release");
   }
@@ -119,7 +125,7 @@ if (require.main === module) {
       "Usage: node scripts/stage-release.js reviewed-dir reviewed-plan-sha reviewed-git-sha new-bundle-dir"
     );
     const [inputs, planSha256, revision, destination] = args;
-    const checkout = checkReviewedCheckout(revision);
+    const checkout = path.resolve(__dirname, "..");
     console.log(JSON.stringify(stageRelease(inputs, planSha256, revision, destination, Date.now(), checkout)));
   } catch (error) {
     console.error("Release staging failed:", error.message);
