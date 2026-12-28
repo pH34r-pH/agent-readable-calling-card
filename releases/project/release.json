@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "4fc0c77b9405831d3073ce6ed1173817e8632723",
+  "issuedAt": "2026-12-28T22:35:27.524Z",
+  "expiresAt": "2027-03-28T22:35:27.524Z",
+  "recipe": {
+    "url": "https://ph34r-ph.github.io/agent-readable-calling-card/card.md",
+    "redirectTarget": null,
+    "sha256": "c829feac34121d8847f20a511e89d9d9ebf320db32a09c49d58ab2563ed5e63d",
+    "observedAt": "2026-12-28T22:35:27.524Z",
+    "freshUntil": "2027-03-28T22:35:27.524Z"
+  },
+  "sources": [
+    {
+      "file": "sources/readme.md",
+      "url": "https://raw.githubusercontent.com/pH34r-pH/agent-readable-calling-card/5411804713709a076191be78d6f7e55b2a4db88b/README.md",
+      "sha256": "9e2b1a5e952960bfd45afea210f175773a059900e31ef315f7df39068f80768f",
+      "observedAt": "2026-12-28T22:35:04.981Z",
+      "freshUntil": "2027-03-28T22:35:27.524Z"
+    }
+  ],
+  "renderManifestSha256": "d21d58ab736ef94c892b5f6668d8ba3915ec8a12de4347f764907a8bb2664df6",
+  "transformations": [
+    "layout-reconstruction:svg-v1",
+    "layout-reconstruction:raster-v1"
+  ]
+}

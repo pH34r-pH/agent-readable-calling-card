@@ -1,0 +1,45 @@
+{
+  "version": 0,
+  "canvas": {
+    "width": 2100,
+    "height": 1200,
+    "cornerRadius": 72
+  },
+  "identity": {
+    "name": "ARCC",
+    "role": "AGENT-READABLE CALLING CARD",
+    "label": "OPEN SPECIFICATION  /  REFERENCE TOOLKIT"
+  },
+  "recipeUrl": "https://ph34r-ph.github.io/agent-readable-calling-card/card.md",
+  "theme": {
+    "background": "#101319",
+    "foreground": "#f4f5f7",
+    "muted": "#bfc7d5",
+    "microprint": "#d6dbe3",
+    "fontFamily": "DejaVu Sans",
+    "monoFamily": "DejaVu Sans Mono"
+  },
+  "arc": {
+    "start": [
+      170,
+      905
+    ],
+    "c1": [
+      560,
+      640
+    ],
+    "c2": [
+      1450,
+      640
+    ],
+    "end": [
+      1930,
+      290
+    ],
+    "strokeWidth": 2,
+    "microprintSize": 17,
+    "letterSpacing": 2.4,
+    "lineOpacity": 0.35,
+    "microprintOpacity": 0.82
+  }
+}
