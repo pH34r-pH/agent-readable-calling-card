@@ -3,3 +3,9 @@
 /build/card-toolkit/** text eol=lf
 /onboarding.json text eol=lf
 /evidence.json text eol=lf
+
+# Preserve the reviewed project inputs and signed release bytes.
+/toolkit/card.project.* text eol=lf
+/releases/project/** -text
+/releases/project/release.sig binary
+/releases/arcc-project-v1.pub.pem text eol=lf

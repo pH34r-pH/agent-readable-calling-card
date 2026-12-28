@@ -91,7 +91,7 @@
     color: var(--muted);
     font-size: clamp(1.05rem, 1.7vw, 1.3rem);
   }
-  .actions { margin-top: var(--sp-7); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--sp-4); margin-top: var(--sp-7); }
   .actions a {
     display: inline-flex;
     align-items: center;
@@ -107,6 +107,8 @@
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--chamfer)), calc(100% - var(--chamfer)) 100%, 0 100%);
   }
   .actions a:hover { background: var(--accent-strong); }
+  .actions .card { background: var(--surface); color: var(--ink); }
+  .actions .card:hover { background: var(--line); }
   .register {
     list-style: none;
     margin: var(--sp-9) 0 0;
@@ -117,6 +119,7 @@
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   /* The chamfer clip would hide an outer focus ring. */
   .actions a:focus-visible { outline: 2px solid var(--bg); outline-offset: -5px; }
+  .actions .card:focus-visible { outline-color: var(--ink); }
   @media (min-width: 600px) {
     .shell {
       max-width: calc(var(--content-max) + 2 * var(--sp-6));
@@ -139,7 +142,11 @@
 <main class="shell">
   <h1>ARCC</h1>
   <p class="lede">Agent-Readable Calling Card. A human business card and a portable profile bootstrap for AI assistants.</p>
-  <div class="actions"><a href="toolkit/studio/">Open ARCC Studio</a></div>
+  <div class="actions">
+    <a href="toolkit/studio/">Open ARCC Studio</a>
+    <a class="card" href="card.png">View project card</a>
+    <a class="card" href="card.md">Read recipe</a>
+  </div>
   <ul class="register meta-rail inline">
     <li>Static Web</li>
     <li>Public read-only</li>

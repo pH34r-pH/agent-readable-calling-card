@@ -1,5 +1,33 @@
 # Verified ARCC release bundles
 
+## ARCC project card
+
+The [project card](https://ph34r-ph.github.io/agent-readable-calling-card/card.png)
+points to the [project recipe](https://ph34r-ph.github.io/agent-readable-calling-card/card.md).
+The site root also serves the files in `releases/project/` at their relative paths,
+including [release.json](https://ph34r-ph.github.io/agent-readable-calling-card/release.json)
+and [release.sig](https://ph34r-ph.github.io/agent-readable-calling-card/release.sig).
+Obtain the approved public key, revision and manifest pins independently from a
+trusted checkout. A key fetched from the site alone cannot authenticate the site.
+
+Run `npm ci` and `node scripts/project-pages.js stage` from a clean checkout with
+no existing `_site` directory. Pull requests exercise the same staging check.
+Only a push to main uploads the verified site to Pages. After deployment,
+`node scripts/project-pages.js check` compares the live files with the release.
+This checks delivery and rendering. It makes no claim about an assistant's ability
+to read the pixels or interpret the recipe.
+
+Before **2027-03-28 22:35 UTC**, review the recipe and README snapshot again.
+The initial recipe observation covers the approved local bytes. The separate
+post-deployment check records what the live URL actually served. To renew, use
+`toolkit/card.project.json` and `toolkit/card.project.md` from a reviewed commit,
+follow the staging and signing steps below, then update the bundle and pins in
+`scripts/project-pages.js` together. Preserve the reviewed commit in Git history.
+Keep the project signing key offline from CI. Expiry blocks new deployments and
+verification. It does not remove previously deployed files from Pages.
+
+## Preparing a release
+
 Keep each card release in a dedicated staging directory. Use a clean checkout of
 the reviewed Git revision and install the locked Node dependencies with `npm ci`.
 Retain the approved configuration as `card.json` and the exact recipe bytes as
