@@ -212,6 +212,20 @@ test("Web verification rejects unreviewed origin and release before making a req
   );
 });
 
+test("Web verification requires a bare canonical HTTPS deployment origin before network access", async t => {
+  const { root, sign } = stagedRelease(t);
+  const approved = sha256(sign());
+  for (const origin of [
+    "http://example.org", "https://example.org/", "https://example.org/deploy",
+    "https://user@example.org", "https://example.org?candidate=1", "not a URL"
+  ]) {
+    await assert.rejects(verifyWebRelease(root, publicKey, REVISION, approved, origin, {
+      clock: () => NOW,
+      request: async () => assert.fail("invalid deployment pin must not make a request")
+    }), /canonical HTTPS deployment origin/);
+  }
+});
+
 test("Web verification rejects HTML, attachment, wrong encoding, stale review, and mismatched bytes", async t => {
   const { root, manifest, write, sign } = stagedRelease(t);
   const approved = sha256(sign());

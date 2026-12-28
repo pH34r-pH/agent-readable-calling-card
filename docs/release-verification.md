@@ -99,7 +99,9 @@ publication.
 ## Verify the served recipe
 
 Obtain the approved release manifest digest and HTTPS deployment origin
-independently of the bundle. Use the origin form `https://example.org`.
+independently of the bundle. Use the bare canonical origin form
+`https://example.org`, without a trailing slash, path, credentials, query, or
+fragment. The verifier rejects other forms before making a network request.
 After the release operator deploys the candidate, run the readback against
 the exact signed bundle.
 

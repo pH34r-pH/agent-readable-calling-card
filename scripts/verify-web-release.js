@@ -15,6 +15,20 @@ function singleHeader(value) {
   return !value.replace(/"(?:\\.|[^"\\])*"/gu, "").includes(",");
 }
 
+function checkDeploymentOrigin(origin) {
+  let parsed;
+  try {
+    parsed = new URL(origin);
+  } catch {
+    throw new Error("Expected a canonical HTTPS deployment origin");
+  }
+  requireCondition(
+    parsed.protocol === "https:" && parsed.origin === origin,
+    "Expected a canonical HTTPS deployment origin"
+  );
+  return parsed.origin;
+}
+
 function recipeHeaders(response) {
   requireCondition(response.status === 200, "Recipe must return HTTP 200");
   const type = response.headers.get("content-type") || "";
@@ -62,13 +76,14 @@ async function readRecipe(response, expectedSha) {
 async function verifyWebRelease(root, key, revision, manifestSha, origin, {
   request = fetch, clock = Date.now
 } = {}) {
+  const approvedOrigin = checkDeploymentOrigin(origin);
   const verified = verifyRelease(root, key, revision, clock());
   requireCondition(verified.manifestSha256 === manifestSha, "Release does not match the approved manifest digest");
   const manifestBytes = readBundleFile(root, "release.json", MANIFEST_LIMIT);
   checkDigest(manifestBytes, manifestSha, "Verified release manifest");
   const manifest = parseCanonicalJSON(manifestBytes, "Release manifest");
   const recipe = manifest.recipe;
-  requireCondition(new URL(recipe.url).origin === origin, "Recipe is outside the approved deployment origin");
+  requireCondition(new URL(recipe.url).origin === approvedOrigin, "Recipe is outside the approved deployment origin");
 
   const options = {
     method: "GET",
@@ -125,4 +140,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { verifyWebRelease };
+module.exports = { verifyWebRelease, checkDeploymentOrigin };
